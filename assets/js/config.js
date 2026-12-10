@@ -20,7 +20,7 @@ window.SCOUTSCOPE = {
   bucket: "footage",
 
   // Stripe Payment Link for the $99 video (starts with https://buy.stripe.com/).
-  stripePaymentLink: "https://buy.stripe.com/test_00wdR31wr5kS4IzdJ08so00",
+  stripePaymentLink: "https://buy.stripe.com/28E9AVbdH1ZV3UhcCm57W00",
 
   // Upload limits. maxFileGB must be at or below the Storage global file size limit in Supabase.
   maxFileGB: 0.025,
