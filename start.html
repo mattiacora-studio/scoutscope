@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order your highlight video | Scoutscope</title>
+  <meta name="description" content="Tell us about your player and send your footage. Pay $99 on the next page.">
+  <meta name="theme-color" content="#070707">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Scoutscope home">
+        <img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="50" height="28">
+        <span class="brand-name">Scoutscope</span>
+      </a>
+      <div class="header-cta">
+        <a class="btn btn-sm btn-ghost" href="index.html">Back to site</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <span class="eyebrow">Step 1 of 2</span>
+        <h1>Tell us about your player</h1>
+        <p class="lede">You will pay on the next page. Nothing is charged until then.</p>
+      </div>
+    </div>
+
+    <div class="container order-layout">
+      <aside class="order-aside" aria-label="Order summary">
+        <div class="summary">
+          <div class="summary-top"><span>Highlight video</span><strong>$99</strong></div>
+          <ul role="list">
+            <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>2 to 5 minute highlight video, edited by hand, no AI</span></li>
+            <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>Custom cover with your photo and details</span></li>
+            <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>YouTube link, ready to send to coaches</span></li>
+            <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>One round of revisions</span></li>
+            <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>Sent to your email, usually in 2 to 5 days</span></li>
+          </ul>
+          <p class="fine">A parent or guardian should fill this out for players under 18.</p>
+        </div>
+      </aside>
+
+      <form id="order-form" novalidate autocomplete="on">
+        <fieldset class="lockable" id="lockable">
+          <legend class="visually-hidden">Order details</legend>
+
+          <!-- 1. Player -->
+          <section class="form-card" aria-labelledby="h-player">
+            <header>
+              <h2 id="h-player"><span class="num" aria-hidden="true">1</span>About the player</h2>
+              <p>We use this to find your player in the footage.</p>
+            </header>
+            <div class="grid-2">
+              <div class="field" data-field="player_first">
+                <label for="player_first">Player first name</label>
+                <input class="input" id="player_first" name="player_first" type="text" maxlength="60" autocomplete="off" aria-describedby="err-player_first">
+                <p class="error-msg" id="err-player_first"></p>
+              </div>
+              <div class="field" data-field="player_last">
+                <label for="player_last">Player last name</label>
+                <input class="input" id="player_last" name="player_last" type="text" maxlength="60" autocomplete="off" aria-describedby="err-player_last">
+                <p class="error-msg" id="err-player_last"></p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field" data-field="position">
+                <label for="position">Position</label>
+                <select class="select" id="position" name="position" aria-describedby="err-position">
+                  <option value="">Choose one</option>
+                  <option>Goalkeeper</option>
+                  <option>Center back</option>
+                  <option>Fullback / wingback</option>
+                  <option>Defensive midfielder</option>
+                  <option>Central midfielder</option>
+                  <option>Attacking midfielder</option>
+                  <option>Winger</option>
+                  <option>Forward / striker</option>
+                  <option>Other</option>
+                </select>
+                <p class="error-msg" id="err-position"></p>
+              </div>
+              <div class="field" data-field="grad_year">
+                <label for="grad_year">Graduation year</label>
+                <select class="select" id="grad_year" name="grad_year" aria-describedby="err-grad_year">
+                  <option value="">Choose one</option>
+                  <option>2026</option><option>2027</option><option>2028</option><option>2029</option>
+                  <option>2030</option><option>2031</option><option>2032</option><option>2033</option><option>2034</option>
+                  <option value="unsure">Not sure</option>
+                </select>
+                <p class="error-msg" id="err-grad_year"></p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field" data-field="jersey">
+                <label for="jersey">Jersey number</label>
+                <input class="input" id="jersey" name="jersey" type="text" maxlength="4" inputmode="numeric" autocomplete="off" aria-describedby="hint-jersey err-jersey">
+                <p class="hint" id="hint-jersey">The number worn in the footage.</p>
+                <p class="error-msg" id="err-jersey"></p>
+              </div>
+              <div class="field" data-field="kit_color">
+                <label for="kit_color">Kit color</label>
+                <input class="input" id="kit_color" name="kit_color" type="text" maxlength="60" autocomplete="off" placeholder="White with blue trim" aria-describedby="err-kit_color">
+                <p class="error-msg" id="err-kit_color"></p>
+              </div>
+            </div>
+            <div class="field" data-field="club">
+              <label for="club">Club or team</label>
+              <input class="input" id="club" name="club" type="text" maxlength="100" autocomplete="off" aria-describedby="err-club">
+              <p class="error-msg" id="err-club"></p>
+            </div>
+          </section>
+
+          <!-- 2. Recruiting details -->
+          <section class="form-card" aria-labelledby="h-recruit">
+            <header>
+              <h2 id="h-recruit"><span class="num" aria-hidden="true">2</span>Recruiting details</h2>
+              <p>All optional. These appear on the cover of your video. Leave a field blank to leave it off.</p>
+            </header>
+            <div class="grid-2">
+              <div class="field" data-field="gpa">
+                <label for="gpa">GPA <span class="opt">(optional)</span></label>
+                <input class="input" id="gpa" name="gpa" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="3.8" aria-describedby="err-gpa">
+                <p class="error-msg" id="err-gpa"></p>
+              </div>
+              <div class="field" data-field="height">
+                <label for="height">Height <span class="opt">(optional)</span></label>
+                <input class="input" id="height" name="height" type="text" maxlength="20" autocomplete="off" placeholder="5'10&quot; or 178 cm">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field" data-field="foot">
+                <label for="foot">Preferred foot <span class="opt">(optional)</span></label>
+                <select class="select" id="foot" name="foot">
+                  <option value="">Choose one</option>
+                  <option>Right</option>
+                  <option>Left</option>
+                  <option>Both</option>
+                </select>
+              </div>
+              <div class="field" data-field="player_instagram">
+                <label for="player_instagram">Player Instagram <span class="opt">(optional)</span></label>
+                <input class="input" id="player_instagram" name="player_instagram" type="text" maxlength="31" autocomplete="off" placeholder="@handle" aria-describedby="err-player_instagram">
+                <p class="error-msg" id="err-player_instagram"></p>
+              </div>
+            </div>
+            <div class="field" data-field="achievements">
+              <label for="achievements">Honors, stats or anything else for the cover <span class="opt">(optional)</span></label>
+              <textarea class="textarea" id="achievements" name="achievements" maxlength="1000" placeholder="All-conference 2026, 12 goals this season, team captain"></textarea>
+            </div>
+            <div class="field" data-field="cover">
+              <span class="label" id="cover-label">Cover photo <span class="opt">(recommended)</span></span>
+              <label class="dropzone" for="cover-file">
+                <svg aria-hidden="true"><use href="assets/img/icons.svg#upload"></use></svg>
+                <strong>Choose a photo</strong>
+                <small>A clear action shot or headshot works best. JPG, PNG or HEIC.</small>
+                <input id="cover-file" type="file" accept="image/*,.heic,.heif" aria-describedby="err-cover">
+              </label>
+              <div id="cover-preview" class="cover-preview" hidden>
+                <img id="cover-img" alt="Selected cover photo preview">
+                <div style="display:grid;gap:2px;min-width:0">
+                  <span id="cover-name" class="name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500"></span>
+                  <button type="button" class="file-remove" id="cover-remove" style="justify-self:start;padding:0">Remove</button>
+                </div>
+              </div>
+              <p class="error-msg" id="err-cover"></p>
+            </div>
+          </section>
+
+          <!-- 3. Footage -->
+          <section class="form-card" aria-labelledby="h-footage">
+            <header>
+              <h2 id="h-footage"><span class="num" aria-hidden="true">3</span>Your footage</h2>
+              <p>Paste one link to your game. Veo, Hudl, Google Drive and Dropbox all work.</p>
+            </header>
+            <div class="field" data-field="veo_link">
+              <label for="veo_link">Footage link</label>
+              <input class="input" id="veo_link" name="veo_link" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://app.veo.co/matches/..." aria-describedby="hint-veo err-veo_link">
+              <p class="hint" id="hint-veo">Set sharing to "anyone with the link" so we can open it. Footage on your phone or camera? Upload it to Google Drive or Dropbox first, then paste that link here. More than one game? Put them in one shared folder.</p>
+              <p class="error-msg" id="err-veo_link"></p>
+            </div>
+            <p class="error-msg" id="err-footage"></p>
+            <div class="field" data-field="game_details">
+              <label for="game_details">Game details and moments to include <span class="opt">(optional)</span></label>
+              <textarea class="textarea" id="game_details" name="game_details" maxlength="2000" placeholder="vs. Rush SC on Nov 8. Goal around 12:30 in the first half, assist at 41:10, strong second half after 55:00"></textarea>
+              <p class="hint">Opponent, date and timestamps for goals, assists, saves or key plays. The more detail, the better the edit.</p>
+            </div>
+          </section>
+
+          <!-- 4. Parent / guardian -->
+          <section class="form-card" aria-labelledby="h-parent">
+            <header>
+              <h2 id="h-parent"><span class="num" aria-hidden="true">4</span>Parent or guardian</h2>
+              <p>We email your receipt and the finished video here. If the player is 18 or older, use the player's details.</p>
+            </header>
+            <div class="field" data-field="parent_name">
+              <label for="parent_name">Full name</label>
+              <input class="input" id="parent_name" name="parent_name" type="text" maxlength="100" autocomplete="name" aria-describedby="err-parent_name">
+              <p class="error-msg" id="err-parent_name"></p>
+            </div>
+            <div class="grid-2">
+              <div class="field" data-field="parent_email">
+                <label for="parent_email">Email</label>
+                <input class="input" id="parent_email" name="parent_email" type="email" inputmode="email" maxlength="160" autocomplete="email" aria-describedby="err-parent_email">
+                <p class="error-msg" id="err-parent_email"></p>
+              </div>
+              <div class="field" data-field="parent_phone">
+                <label for="parent_phone">Phone <span class="opt">(optional)</span></label>
+                <input class="input" id="parent_phone" name="parent_phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" aria-describedby="err-parent_phone">
+                <p class="error-msg" id="err-parent_phone"></p>
+              </div>
+            </div>
+
+            <div class="field" data-field="consent_guardian">
+              <label class="check">
+                <input type="checkbox" id="consent_guardian" name="consent_guardian" aria-describedby="err-consent_guardian">
+                <span>I am the parent or legal guardian of this player, or the player is 18 or older. I give Scoutscope permission to use the footage and information I am submitting to make this video, and I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
+              </label>
+              <p class="error-msg" id="err-consent_guardian"></p>
+            </div>
+            <div class="field">
+              <label class="check">
+                <input type="checkbox" id="consent_feature" name="consent_feature">
+                <span><strong>Optional:</strong> Scoutscope may show the finished video on its website and Instagram as an example of its work. We never post without this box ticked.</span>
+              </label>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <label for="company_website">Leave this field empty</label>
+              <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+          </section>
+        </fieldset>
+
+        <div class="submit-area" id="submit-area">
+          <div id="setup-warning" class="alert alert-warn" hidden>
+            <strong>Setup needed</strong>
+            This site is not connected to its database yet, so orders cannot be saved. See the README for the 5 minute setup.
+          </div>
+          <div id="form-alert" class="alert alert-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-lg btn-block" id="submit-btn">
+            Continue to payment
+            <svg width="22" height="22" aria-hidden="true"><use href="assets/img/icons.svg#arrow"></use></svg>
+          </button>
+          <p class="submit-note">You will pay $99 on the next page. Nothing is charged yet.</p>
+        </div>
+
+        <div id="progress-panel" class="progress-panel" hidden aria-live="polite">
+          <h2 id="progress-title">Saving your order</h2>
+          <p id="progress-text">Keep this page open until it finishes. It only takes a moment.</p>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Overall progress"><i id="overall-bar"></i></div>
+          <div id="up-list" class="up-list"></div>
+          <div id="progress-error" class="alert alert-error" role="alert" hidden></div>
+          <button type="button" class="btn btn-block" id="retry-btn" hidden>Try again</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p class="fineprint">&copy; <span data-year>2026</span> Scoutscope. Questions? Message <a data-instagram href="https://www.instagram.com/scoutscopefc/" target="_blank" rel="noopener"><span data-handle>@scoutscopefc</span></a> on Instagram<span data-email-wrap hidden> or email <a data-email href="#"></a></span>.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/tus.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/intake.js"></script>
+</body>
+</html>

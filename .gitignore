@@ -1,0 +1,9 @@
+HANDOFF.md
+START-HERE.md
+CLAUDE.md
+design/
+tools/
+*.zip
+.DS_Store
+assets/img/original/
+README.md

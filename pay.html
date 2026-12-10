@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pay for your highlight video | Scoutscope</title>
+  <meta name="description" content="Step 2 of 2. Pay $99 securely with Stripe.">
+  <meta name="theme-color" content="#070707">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Scoutscope home">
+        <img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="50" height="28">
+        <span class="brand-name">Scoutscope</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <span class="eyebrow">Step 2 of 2</span>
+        <h1>Pay to start your video</h1>
+      </div>
+    </div>
+
+    <div class="container" style="padding-block: 8px 96px; margin-top:-2vw">
+      <div class="panel narrow panel-center">
+        <div id="pay-ready" hidden>
+          <div style="display:grid;gap:24px">
+            <span class="saved-badge" id="saved-badge" hidden>
+              <svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg>
+              Your details and footage link are saved
+            </span>
+
+            <div class="recap">
+              <div class="recap-row"><span>Highlight video</span><strong>$99</strong></div>
+              <div class="recap-row" id="recap-player-row" hidden><span>Player</span><strong id="recap-player"></strong></div>
+              <div class="recap-row" id="recap-email-row" hidden><span>Receipt sent to</span><strong id="recap-email"></strong></div>
+            </div>
+
+            <a class="btn btn-lg btn-block" id="pay-btn" href="#">
+              Pay $99
+              <svg width="22" height="22" aria-hidden="true"><use href="assets/img/icons.svg#arrow"></use></svg>
+            </a>
+            <p class="hint" style="text-align:center">Secure checkout by Stripe. Cards and wallets like Apple Pay. We never see your card number.</p>
+
+            <div>
+              <h3 style="margin-bottom:12px">What happens next</h3>
+              <ol class="next-list" role="list">
+                <li><div><strong>We check your footage</strong><span>If we cannot open a link or find your player, we will email you.</span></div></li>
+                <li><div><strong>We edit your video</strong><span>Usually 2 to 5 days after payment.</span></div></li>
+                <li><div><strong>Your YouTube link arrives by email</strong><span>You can ask for one round of changes.</span></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div id="pay-missing" class="alert alert-error" hidden>
+          <strong>We could not find your order</strong>
+          This page opens after you fill out the order form. <a href="start.html">Start a new order</a> or message <a data-instagram href="https://www.instagram.com/scoutscopefc/" target="_blank" rel="noopener"><span data-handle>@scoutscopefc</span></a> on Instagram and we will sort it out.
+        </div>
+
+        <div id="pay-setup" class="alert alert-warn" hidden>
+          <strong>Setup needed</strong>
+          The Stripe payment link is not connected yet. See the README.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p class="fineprint">&copy; <span data-year>2026</span> Scoutscope. Trouble paying? Message <a data-instagram href="https://www.instagram.com/scoutscopefc/" target="_blank" rel="noopener"><span data-handle>@scoutscopefc</span></a> on Instagram<span data-email-wrap hidden> or email <a data-email href="#"></a></span>.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pay.js"></script>
+</body>
+</html>

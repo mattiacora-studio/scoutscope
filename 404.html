@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Scoutscope</title>
+  <meta name="theme-color" content="#070707">
+  <meta name="robots" content="noindex">
+  <script>
+    /* A 404 can be served from any path, so work out the site root first.
+       GitHub project sites live under /repo-name/, custom domains and user sites live at /. */
+    (function () {
+      var seg = location.pathname.split("/")[1];
+      var projectSite = /\.github\.io$/i.test(location.hostname) && seg && seg.indexOf(".") === -1;
+      var root = projectSite ? "/" + seg + "/" : "/";
+      window.__ROOT = root;
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = root + "assets/css/styles.css";
+      document.head.appendChild(link);
+      var icon = document.createElement("link");
+      icon.rel = "icon";
+      icon.type = "image/svg+xml";
+      icon.href = root + "assets/img/favicon.png";
+      document.head.appendChild(icon);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" id="brand-link" href="/" aria-label="Scoutscope home"><img class="logo-mark" id="brand-mark" alt="" width="50" height="28"><span class="brand-name">Scoutscope</span></a>
+    </div>
+  </header>
+  <main class="not-found">
+    <div class="container">
+      <h1>Offside</h1>
+      <p class="lede">That page does not exist. Head back to the start.</p>
+      <a class="btn btn-lg" id="home-link" href="/">Back to the site</a>
+    </div>
+  </main>
+  <script>
+    document.getElementById("brand-link").href = window.__ROOT;
+    document.getElementById("home-link").href = window.__ROOT;
+    document.getElementById("brand-mark").src = window.__ROOT + "assets/img/logo-mark.png";
+  </script>
+</body>
+</html>
