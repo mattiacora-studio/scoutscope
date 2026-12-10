@@ -1,5 +1,6 @@
 # Free plan Supabase projects pause after about a week without activity.
-# This pings the database twice a week so orders never fail on a quiet week.
+# This pings the project twice a week so orders never fail on a quiet week.
+# If the project is down or paused, the run fails and GitHub emails the repo admins.
 name: Keep Supabase awake
 on:
   schedule:
@@ -9,9 +10,13 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping the database
+      - name: Ping the project
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" \
-            "https://milfsftibzpazzqwmroc.supabase.co/rest/v1/submissions?select=id&limit=1" \
-            -H "apikey: sb_publishable_KV50HVG-7GP-Qk2WEokfQg_23eVq5Da")
-          echo "Supabase answered $code"
+          KEY="sb_publishable_KV50HVG-7GP-Qk2WEokfQg_23eVq5Da"
+          BASE="https://milfsftibzpazzqwmroc.supabase.co"
+          # Database request: 401 is expected (the public can add orders but not read them).
+          db=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/rest/v1/submissions?select=id&limit=1" -H "apikey: $KEY")
+          health=$(curl -s -o /dev/null -w "%{http_code}" "$BASE/auth/v1/health" -H "apikey: $KEY")
+          echo "Database answered $db, health check answered $health"
+          [ "$health" = "200" ] || { echo "Supabase looks down or paused"; exit 1; }
+          case "$db" in 2*|401|403) ;; *) echo "Database did not answer normally"; exit 1;; esac
