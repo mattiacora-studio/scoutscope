@@ -2408,3 +2408,30 @@ body:has(.panel-center) .page-head .container {
   font-size: 1.0625rem;
   line-height: 1.6;
 }
+
+/* 2026-12-11: one proof block under the button, a quiet second link */
+.hero-actions { align-items: center; }
+.hero-more { color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.cta-band { background: var(--ink); color: var(--white); }
+.cta-band h2, .cta-band p { color: var(--white); }
+@media (max-width: 899px) {
+  .hero { padding-top: var(--s5); }
+  .hero-grid { gap: var(--s4); }
+  .hero .cover-wrap { margin-block: 0; }
+  .hero-actions { gap: var(--s2) var(--s5); }
+}
+/* Order summary: the one-line version shows on phones, the full list on desktop */
+.summary-line { display: none; }
+@media (max-width: 959px) {
+  .summary-line { display: block; margin: var(--s1) 0 0; font-size: 0.9375rem; opacity: 0.8; }
+}
+/* Optional cover details, closed until tapped */
+.form-more > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); cursor: pointer; list-style: none; }
+.form-more > summary::-webkit-details-marker { display: none; }
+.form-more > summary::after { content: "+"; font-size: 2rem; line-height: 1; flex: none; }
+.form-more[open] > summary::after { content: "\2212"; }
+.form-more h2 { margin: 0; }
+.form-more-sub { display: block; margin-top: var(--s1); color: #55534c; font-size: 0.9375rem; }
+.form-more > summary:focus-visible { outline: 3px solid var(--volt); outline-offset: 4px; }
+.form-more { display: block; }
+.form-more-body { display: grid; gap: var(--s5); margin-top: var(--s5); }

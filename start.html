@@ -42,6 +42,7 @@
       <aside class="order-aside" aria-label="Order summary">
         <div class="summary">
           <div class="summary-top"><span>Highlight video</span><strong>$99</strong></div>
+          <p class="summary-line">Edited by hand, usually ready in 2 to 5 days.</p>
           <ul role="list">
             <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>2 to 5 minute highlight video, edited by hand, no AI</span></li>
             <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>Custom cover with your photo and details</span></li>
@@ -128,12 +129,51 @@
             </div>
           </section>
 
-          <!-- 2. Recruiting details -->
-          <section class="form-card" aria-labelledby="h-recruit">
+          <!-- 2. Footage -->
+          <section class="form-card" aria-labelledby="h-footage">
             <header>
-              <h2 id="h-recruit">Recruiting details</h2>
-              <p>All optional. These appear on the cover of your video. Leave a field blank to leave it off.</p>
+              <h2 id="h-footage">Your footage</h2>
+              <p>Paste a link to your game, or upload the video file. Either one works.</p>
             </header>
+            <div class="field" data-field="veo_link">
+              <label for="veo_link">Footage link <span class="opt">(set sharing to &ldquo;anyone with the link&rdquo;)</span></label>
+              <input class="input" id="veo_link" name="veo_link" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://app.veo.co/matches/..." aria-describedby="hint-veo err-veo_link">
+              <p class="hint" id="hint-veo">Veo, Hudl, Google Drive and Dropbox links all work. We cannot open private links. More than one game? Put them in one shared folder.</p>
+              <p class="error-msg" id="err-veo_link"></p>
+            </div>
+            <div class="field upload-alt" data-field="footage_upload">
+              <p class="upload-alt-title"><strong>Have the video file instead?</strong> Upload it here, up to 9 GB. Bigger than that? Paste a link above.</p>
+              <input type="file" id="footage_file" accept="video/*,.mp4,.mov,.m4v,.avi,.mkv,.mts" hidden>
+              <button type="button" class="btn btn-dark" id="footage-pick">Choose video file</button>
+              <label class="check" id="footage-consent-wrap" hidden>
+                <input type="checkbox" id="footage_consent">
+                <span>Before you upload: I am the parent or legal guardian of this player, or the player is 18 or older, and I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
+              </label>
+              <div class="upload-status" id="footage-status" hidden>
+                <p class="upload-name" id="footage-name"></p>
+                <div class="upload-bar" aria-hidden="true"><span id="footage-bar"></span></div>
+                <p class="hint" id="footage-msg" aria-live="polite"></p>
+                <button type="button" class="file-remove" id="footage-cancel" style="justify-self:start;padding:0">Remove</button>
+              </div>
+              <p class="hint" id="footage-hint">The upload starts right away, so you can keep filling in the form. Keep this page open until it says done.</p>
+            </div>
+            <p class="error-msg" id="err-footage"></p>
+            <div class="field" data-field="game_details">
+              <label for="game_details">Game details and moments to include <span class="opt">(optional)</span></label>
+              <textarea class="textarea" id="game_details" name="game_details" maxlength="2000" placeholder="vs. Rush SC on Nov 8. Goal around 12:30 in the first half, assist at 41:10, strong second half after 55:00"></textarea>
+              <p class="hint">Opponent, date and timestamps for goals, assists, saves or key plays. The more detail, the better the edit.</p>
+            </div>
+          </section>
+
+          <!-- 3. Recruiting details, closed until tapped -->
+          <details class="form-card form-more" id="more-details">
+            <summary>
+              <span>
+                <h2 id="h-recruit">Add cover details</h2>
+                <span class="form-more-sub">Optional: photo, GPA, height and stats for your video cover.</span>
+              </span>
+            </summary>
+            <div class="form-more-body">
             <div class="grid-2">
               <div class="field" data-field="gpa">
                 <label for="gpa">GPA <span class="opt">(optional)</span></label>
@@ -182,43 +222,8 @@
               </div>
               <p class="error-msg" id="err-cover"></p>
             </div>
-          </section>
-
-          <!-- 3. Footage -->
-          <section class="form-card" aria-labelledby="h-footage">
-            <header>
-              <h2 id="h-footage">Your footage</h2>
-              <p>Paste a link to your game, or upload the video file. Either one works.</p>
-            </header>
-            <div class="field" data-field="veo_link">
-              <label for="veo_link">Footage link <span class="opt">(set sharing to &ldquo;anyone with the link&rdquo;)</span></label>
-              <input class="input" id="veo_link" name="veo_link" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://app.veo.co/matches/..." aria-describedby="hint-veo err-veo_link">
-              <p class="hint" id="hint-veo">Veo, Hudl, Google Drive and Dropbox links all work. We cannot open private links. More than one game? Put them in one shared folder.</p>
-              <p class="error-msg" id="err-veo_link"></p>
             </div>
-            <div class="field upload-alt" data-field="footage_upload">
-              <p class="upload-alt-title"><strong>Have the video file instead?</strong> Upload it here, up to 9 GB. Bigger than that? Paste a link above.</p>
-              <input type="file" id="footage_file" accept="video/*,.mp4,.mov,.m4v,.avi,.mkv,.mts" hidden>
-              <button type="button" class="btn btn-dark" id="footage-pick">Choose video file</button>
-              <label class="check" id="footage-consent-wrap" hidden>
-                <input type="checkbox" id="footage_consent">
-                <span>Before you upload: I am the parent or legal guardian of this player, or the player is 18 or older, and I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
-              </label>
-              <div class="upload-status" id="footage-status" hidden>
-                <p class="upload-name" id="footage-name"></p>
-                <div class="upload-bar" aria-hidden="true"><span id="footage-bar"></span></div>
-                <p class="hint" id="footage-msg" aria-live="polite"></p>
-                <button type="button" class="file-remove" id="footage-cancel" style="justify-self:start;padding:0">Remove</button>
-              </div>
-              <p class="hint" id="footage-hint">The upload starts right away, so you can keep filling in the form. Keep this page open until it says done.</p>
-            </div>
-            <p class="error-msg" id="err-footage"></p>
-            <div class="field" data-field="game_details">
-              <label for="game_details">Game details and moments to include <span class="opt">(optional)</span></label>
-              <textarea class="textarea" id="game_details" name="game_details" maxlength="2000" placeholder="vs. Rush SC on Nov 8. Goal around 12:30 in the first half, assist at 41:10, strong second half after 55:00"></textarea>
-              <p class="hint">Opponent, date and timestamps for goals, assists, saves or key plays. The more detail, the better the edit.</p>
-            </div>
-          </section>
+          </details>
 
           <!-- 4. Parent / guardian -->
           <section class="form-card" aria-labelledby="h-parent">

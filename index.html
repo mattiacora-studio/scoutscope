@@ -69,20 +69,21 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Soccer highlight videos</span>
-          <h1 id="hero-title">Highlight tapes built to get you <span class="slash">seen.</span></h1>
+          <h1 id="hero-title">Highlight tapes built to get you seen.</h1>
           <figure class="cover-wrap">
             <a class="cover-real" href="#samples" aria-label="Watch sample tapes">
-              <video class="hero-reel" src="assets/img/hero-reel.mp4" poster="assets/img/hero-reel.jpg" width="960" height="540" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+              <video class="hero-reel" poster="assets/img/hero-reel.jpg" width="960" height="540" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+                <source src="assets/img/hero-reel-phone.mp4" media="(max-width: 899px)" type="video/mp4">
+                <source src="assets/img/hero-reel.mp4" type="video/mp4">
+              </video>
             </a>
-            <figcaption class="cover-caption">From Kylie Nadaner's tape.</figcaption>
           </figure>
           <p class="lede">Send a link to your game. We cut it by hand into a clean, recruiting-ready highlight video.</p>
           <div class="hero-actions">
             <a class="btn btn-lg" href="start.html">Order your tape &middot; $99</a>
-            <a class="btn btn-lg btn-ghost" href="#samples">See the work</a>
+            <a class="hero-more" href="#samples">See the work</a>
           </div>
-          <p class="hero-proof">Tapes for players at <strong>Orlando Pride</strong> and <strong>Florida Gulf Coast University</strong>.</p>
+          <p class="hero-proof">Usually ready in 2 to 5 days, with one round of revisions.<br>Tapes for players at <strong>Orlando Pride</strong> and <strong>Florida Gulf Coast University</strong>.</p>
         </div>
       </div>
     </section>
@@ -90,8 +91,7 @@
     <section class="section on-paper" id="how" aria-labelledby="how-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">How it works</span>
-          <h2 id="how-title">Link in. Tape out.</h2>
+          <h2 id="how-title">How it works</h2>
         </div>
         <ol class="steps" role="list">
           <li class="step">
@@ -116,8 +116,7 @@
     <section class="section on-paper-2" id="samples" aria-labelledby="samples-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">The work</span>
-          <h2 id="samples-title">Tapes we have <span class="slash">made</span></h2>
+          <h2 id="samples-title">Tapes we have made</h2>
           <p class="lede">Pick a player to watch the opening of their tape, or see <a href="tapes.html">the full tapes</a>.</p>
         </div>
         <div id="sample-grid" class="sample-grid" hidden></div>
@@ -133,7 +132,6 @@
     <section class="section on-dark" id="included" aria-labelledby="included-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">What you get</span>
           <h2 id="included-title">One video. Everything you need to send it.</h2>
         </div>
         <div class="included">
@@ -158,8 +156,8 @@
 
           <div class="price-card">
             <div class="price"><strong>$99</strong><span>per video</span></div>
-            <p>One highlight video per order. Need another game or a full season cut? Place another order.</p>
-            <a class="btn btn-dark btn-block btn-lg" href="start.html">Start your order</a>
+            <p>One highlight video, usually ready in 2 to 5 days, with one round of revisions.</p>
+            <a class="btn btn-block btn-lg" href="start.html">Order your tape &middot; $99</a>
             <p class="fine">Secure payment by Stripe. We never see your card details.</p>
           </div>
         </div>
@@ -169,7 +167,6 @@
     <section class="section on-paper" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Questions</span>
           <h2 id="faq-title">Good to know</h2>
         </div>
         <div class="faq">
@@ -212,7 +209,7 @@
       <div class="container cta-inner">
         <h2 id="cta-title">Ready to get seen?</h2>
         <p>Have your footage link ready.</p>
-        <a class="btn btn-dark btn-lg" href="start.html">Order your tape</a>
+        <a class="btn btn-lg" href="start.html">Order your tape &middot; $99</a>
       </div>
     </section>
   </main>

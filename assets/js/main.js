@@ -114,7 +114,7 @@
         var order = document.createElement("a");
         order.className = "btn";
         order.href = "start.html";
-        order.textContent = "Order yours \u00b7 $99";
+        order.textContent = "Order your tape \u00b7 $99";
         var again = document.createElement("button");
         again.type = "button";
         again.className = "btn btn-ghost";

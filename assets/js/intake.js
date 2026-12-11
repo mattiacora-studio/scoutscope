@@ -401,6 +401,13 @@
       errors.push(["consent_guardian", "Please confirm this so we can use the footage to make the video."]);
     }
 
+    // Open the optional section if something inside it needs fixing.
+    errors.forEach(function (e) {
+      var el = $(e[0]) || (e[0] === "cover" ? coverInput : null);
+      var box = el && el.closest("details");
+      if (box) box.open = true;
+    });
+
     errors.forEach(function (e) {
       if (e[0] === "footage") {
         $("err-footage").textContent = e[1];
@@ -420,6 +427,8 @@
           ? coverInput
           : $(first);
       if (target) {
+        var more = target.closest("details");
+        if (more) more.open = true;
         target.focus({ preventScroll: true });
         var tr = target.getBoundingClientRect();
         window.scrollTo({ top: window.scrollY + tr.top - 140, behavior: "smooth" });
