@@ -36,6 +36,7 @@ window.SCOUTSCOPE = {
   // Only add a player's name and video with their family's OK.
   samples: [
     { title: "Kylie Nadaner", short: "Center back / Left back", meta: "Orlando Pride", type: "mp4", id: "assets/samples/kylie-nadaner.mp4", poster: "assets/samples/kylie-nadaner.jpg", full: "tapes.html#kylie-nadaner" },
+    { title: "Erika Zschuppe", short: "Forward / Midfielder", meta: "Florida Gulf Coast University", type: "mp4", id: "assets/samples/erika-zschuppe.mp4", poster: "assets/samples/erika-zschuppe.jpg", full: "" },
     { title: "Glenn Gallacher", short: "Central / Defensive mid", meta: "", type: "mp4", id: "assets/samples/glenn-gallacher.mp4", poster: "assets/samples/glenn-gallacher.jpg", full: "tapes.html#glenn-gallacher" },
     { title: "Domenic Bellissimo", short: "English and Italian cuts", meta: "", type: "mp4", id: "assets/samples/domenic-bellissimo.mp4", poster: "assets/samples/domenic-bellissimo.jpg", full: "tapes.html#domenic-bellissimo" },
     { title: "August Arias", short: "Striker / Winger / CAM", meta: "", type: "mp4", id: "assets/samples/august-arias.mp4", poster: "assets/samples/august-arias.jpg", full: "tapes.html#august-arias" },
