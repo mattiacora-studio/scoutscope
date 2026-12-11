@@ -884,6 +884,17 @@
     dropDraft();
     window.location.reload();
   });
+  // Position dropdown: show what is picked, close on outside tap or Escape.
+  (function () {
+    var drop = $("pos-drop"), label = $("pos-summary");
+    function show() { label.textContent = positions() || "Choose one or more"; }
+    drop.addEventListener("change", show);
+    document.addEventListener("click", function (e) { if (!drop.contains(e.target)) drop.open = false; });
+    drop.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { drop.open = false; drop.querySelector("summary").focus(); }
+    });
+    show();
+  })();
   (function () {
     function only(id, re, max) {
       var el = document.getElementById(id);

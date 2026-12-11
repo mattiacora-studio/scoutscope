@@ -2458,3 +2458,20 @@ body:has(.panel-center) .page-head .container {
 .draft-note { margin: 0 0 var(--s5); padding: var(--s4) var(--s5); border-radius: var(--r-lg); background: #fbf1d6; border: 1px solid var(--volt); }
 .draft-note button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .draft-note[hidden] { display: none; }
+
+/* Header menu sits next to the order button */
+@media (min-width: 900px) {
+  .header-inner { display: flex; align-items: center; }
+  .header-inner .nav { margin-left: auto; margin-right: var(--s6); }
+}
+/* Position dropdown */
+.pos-drop > summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: 52px; padding: var(--s2) var(--s4); border: 1px solid #b3b0a6; border-radius: 12px; background: var(--white); cursor: pointer; list-style: none; }
+.pos-drop > summary::-webkit-details-marker { display: none; }
+.pos-drop > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); flex: none; }
+.pos-drop[open] > summary::after { transform: rotate(225deg); }
+.pos-drop .pos-list { display: grid; gap: 0; margin-top: var(--s1); border: 1px solid #b3b0a6; border-radius: 12px; background: var(--white); padding: var(--s2) 0; }
+.pos-drop label.pos { display: flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s4); }
+.pos-drop .pos input { position: static; opacity: 1; width: 20px; height: 20px; accent-color: var(--ink); }
+.pos-drop .pos span, .pos-drop .pos input:checked + span { background: none; border: 0; color: var(--ink); padding: 0; min-height: 0; }
+.pos-drop .pos input:checked + span::before { content: none; }
+.field.invalid .pos-drop > summary { border-color: #b3261e; }
