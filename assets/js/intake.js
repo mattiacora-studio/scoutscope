@@ -387,8 +387,8 @@
       if (!urlOk) errors.push(["veo_link", "Paste the full link, starting with https://"]);
     }
 
-    if (!veo && footageFiles.length === 0) {
-      errors.push(["veo_link", "Paste a link to your game footage."]);
+    if (!veo && footageFiles.length === 0 && !$("footage_uploaded").checked) {
+      errors.push(["veo_link", "Paste a link to your game footage, or upload the file and tick the box below."]);
     }
 
     if (!$("consent_guardian").checked) {
@@ -603,8 +603,8 @@
       foot: orNull(val("foot")),
       player_instagram: orNull(ig),
       achievements: orNull(val("achievements")),
-      veo_link: orNull(val("veo_link")),
-      game_details: orNull(val("game_details")),
+      veo_link: orNull(val("veo_link")) || ($("footage_uploaded").checked ? $("footage-upload-link").href : null),
+      game_details: orNull(($("footage_uploaded").checked ? "[Footage file uploaded to Dropbox] " : "") + val("game_details")),
       parent_name: val("parent_name"),
       parent_email: val("parent_email"),
       parent_phone: orNull(val("parent_phone")),

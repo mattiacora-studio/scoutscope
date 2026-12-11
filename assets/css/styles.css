@@ -2296,3 +2296,8 @@ body > main {
     font-size: clamp(3.5rem, 5.4vw, 4.75rem);
   }
 }
+
+/* Footage: upload-a-file alternative */
+.upload-alt{border-top:1px solid rgba(0,0,0,.1);padding-top:20px;display:grid;gap:10px;justify-items:start}
+.upload-alt-title{margin:0}
+.upload-alt .check{margin-top:4px}
