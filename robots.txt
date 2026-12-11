@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /pay.html
+Disallow: /thanks.html
+
+Sitemap: https://scoutscopefc.com/sitemap.xml
