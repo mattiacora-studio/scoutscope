@@ -59,6 +59,7 @@
     msg.textContent = "Uploading " + pct + "% of " + gb(j.file.size) + ". Keep this page open.";
   }
   function start(file) {
+    if (!consented()) { input.value = ""; if (gate) gate.hidden = false; return; }
     var first = ((el("player_first") || {}).value || "").trim(), last = ((el("player_last") || {}).value || "").trim();
     if (!first || !last) {
       input.value = "";
@@ -115,7 +116,20 @@
     job = null; window.ssFootage = { state: "none" }; input.value = "";
     setState("none", "");
   }
-  pick.addEventListener("click", function () { input.click(); });
+  var consent = el("consent_guardian"), gate = el("footage-consent-wrap"), gateBox = el("footage_consent");
+  function consented() { return !consent || consent.checked; }
+  pick.addEventListener("click", function () {
+    if (!consented() && gate) { gate.hidden = false; gateBox.focus(); return; }
+    input.click();
+  });
+  if (gateBox) gateBox.addEventListener("change", function () {
+    if (!gateBox.checked) return;
+    consent.checked = true;
+    consent.dispatchEvent(new Event("change", { bubbles: true }));
+    gate.hidden = true;
+    gateBox.checked = false;
+    input.click();
+  });
   input.addEventListener("change", function () { if (input.files && input.files[0]) start(input.files[0]); });
   cancelBtn.addEventListener("click", cancel);
   window.addEventListener("beforeunload", function (e) {
