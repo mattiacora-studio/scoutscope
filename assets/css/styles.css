@@ -2070,11 +2070,11 @@ body > main {
     align-self: center;
     margin: 0;
   }
-  .hero-actions {
-    flex-wrap: nowrap;
-  }
   .hero-actions .btn {
     white-space: nowrap;
+  }
+  .hero-actions .btn-lg {
+    padding-inline: 24px;
   }
 }
 
@@ -2161,8 +2161,8 @@ body > main {
 .page-head {
   margin-bottom: var(--s4);
 }
-.panel-center {
-  margin-inline: 0;
+body:has(.panel-center) .page-head .container {
+  max-width: calc(640px + 40px);
 }
 
 /* Footer links: comfortable touch targets */
@@ -2209,7 +2209,6 @@ body > main {
   }
 }
 .tape-media .sample-play {
-  place-items: end start;
   padding: var(--s4);
 }
 .tape-media .sample-play span {
@@ -2272,7 +2271,7 @@ body > main {
 /* Round 2: the reel carries the hero on desktop, square to the page */
 @media (min-width: 900px) {
   .hero-grid {
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 1fr 1fr;
   }
   .hero .cover-real {
     transform: none;
@@ -2301,3 +2300,28 @@ body > main {
 .upload-alt{border-top:1px solid rgba(0,0,0,.1);padding-top:20px;display:grid;gap:10px;justify-items:start}
 .upload-alt-title{margin:0}
 .upload-alt .check{margin-top:4px}
+
+/* Review 3 */
+.hero-proof {
+  text-wrap: balance;
+}
+.check span {
+  font-weight: 400;
+}
+@media (max-width: 899px) {
+  .reel-full {
+    justify-content: flex-start;
+    align-self: flex-start;
+    margin-left: 0;
+  }
+}
+@media (max-width: 479px) {
+  .tape-body.has-skip {
+    grid-template-columns: 1fr;
+  }
+  .tape-skip {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: var(--s3);
+  }
+}

@@ -15,8 +15,8 @@
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!document.body || !document.body.animate) return;
 
-  var FADE_IN = 350;
-  var HOLD = 550;
+  var FADE_IN = 250;
+  var HOLD = 650;
   var REVEAL = 900;
 
   var overlay = document.createElement("div");
@@ -39,6 +39,11 @@
 
   function remove() {
     document.documentElement.classList.remove("intro-on");
+    // Start the hero reel from its first frame as the lens opens.
+    var reel = document.querySelector(".hero-reel");
+    if (reel) {
+      try { reel.currentTime = 0; } catch (e) {}
+    }
     if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
     document.removeEventListener("keydown", onKey);
     window.removeEventListener("wheel", skip);

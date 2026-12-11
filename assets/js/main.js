@@ -108,7 +108,7 @@
         var h = document.createElement("h3");
         h.textContent = "Want one like this?";
         var p = document.createElement("p");
-        p.textContent = "That was the opening of " + (sample.title || "this tape") + ".";
+        p.textContent = "That was the opening of " + (sample.title ? sample.title + "'s tape" : "this tape") + ".";
         var row = document.createElement("div");
         row.className = "row";
         var order = document.createElement("a");
@@ -290,6 +290,12 @@
   }
 
   qsa(".tape video").forEach(function (v) {
+    // Only one tape plays at a time.
+    v.addEventListener("play", function () {
+      qsa(".tape video").forEach(function (o) {
+        if (o !== v && !o.paused) o.pause();
+      });
+    });
     var wrap = document.createElement("div");
     wrap.className = "tape-media";
     v.parentNode.insertBefore(wrap, v);

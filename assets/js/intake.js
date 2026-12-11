@@ -351,6 +351,9 @@
     need("position", "Choose a position.");
     need("grad_year", "Choose a year, or Not sure or not applicable.");
     need("jersey", "Enter the jersey number so we can find your player.");
+    if (val("jersey") && !/^\d{1,3}$/.test(val("jersey"))) {
+      errors.push(["jersey", "Use numbers only, like 7 or 23."]);
+    }
     need("kit_color", "Enter the kit color worn in the footage.");
     need("club", "Enter the club or team.");
     need("parent_name", "Enter your full name.");
@@ -790,4 +793,11 @@
   window.addEventListener("pageshow", function (e) {
     if (e.persisted && state.rowSaved) window.location.reload();
   });
+  (function () {
+    var j = document.getElementById("jersey");
+    if (j) j.addEventListener("input", function () {
+      var d = j.value.replace(/\D+/g, "").slice(0, 3);
+      if (d !== j.value) j.value = d;
+    });
+  })();
 })();
