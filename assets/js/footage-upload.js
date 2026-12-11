@@ -30,9 +30,12 @@
       });
     });
   }
+  function ids(j) {
+    return "?key=" + encodeURIComponent(j.key) + "&uploadId=" + encodeURIComponent(j.uploadId) + "&size=" + j.file.size;
+  }
   function sendPart(j, n, tries) {
     var start = (n - 1) * PART, blob = j.file.slice(start, Math.min(start + PART, j.file.size));
-    var q = "?key=" + encodeURIComponent(j.key) + "&uploadId=" + encodeURIComponent(j.uploadId) + "&n=" + n;
+    var q = ids(j) + "&n=" + n;
     return new Promise(function (resolve, reject) {
       var x = new XMLHttpRequest();
       j.xhrs.push(x);
@@ -92,7 +95,7 @@
       .then(function () {
         if (j.cancelled) return;
         j.parts.sort(function (a, b) { return a.n - b.n; });
-        return call("/done?key=" + encodeURIComponent(j.key) + "&uploadId=" + encodeURIComponent(j.uploadId),
+        return call("/done" + ids(j),
           { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ parts: j.parts }) });
       })
       .then(function () {
@@ -113,7 +116,7 @@
     job.cancelled = true;
     job.xhrs.forEach(function (x) { try { x.abort(); } catch (e) {} });
     if (job.key && !job.finished) {
-      fetch(API + "/abort?key=" + encodeURIComponent(job.key) + "&uploadId=" + encodeURIComponent(job.uploadId), { method: "POST", keepalive: true }).catch(function () {});
+      fetch(API + "/abort" + ids(job), { method: "POST", keepalive: true }).catch(function () {});
     }
   }
   function cancel() {
