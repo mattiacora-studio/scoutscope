@@ -2511,3 +2511,22 @@ body:has(.panel-center) .page-head .container {
 .dir-help ul { padding-left: 1.25rem; display: grid; gap: var(--s2); margin-bottom: var(--s4); }
 .dir-help li, .dir-help p, .dir-about p { color: #33302a; }
 .dir-about p + p { margin-top: var(--s3); }
+
+/* ---------- Mobile menu ---------- */
+.header-link { display: none !important; }
+.menu-btn { display: inline-flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 5px; width: 44px; height: 44px; padding: 0 11px; background: transparent; border: 1px solid var(--line-on-dark); border-radius: 10px; cursor: pointer; flex: none; }
+.menu-btn span { display: block; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--ink); border-bottom: 1px solid var(--line-on-dark); box-shadow: 0 24px 40px rgba(0, 0, 0, 0.45); max-height: calc(100vh - 68px); max-height: calc(100svh - 68px); overflow-y: auto; }
+.menu-panel[hidden] { display: none; }
+.menu-links { display: grid; padding-block: var(--s2) var(--s5); }
+.menu-links a { display: flex; align-items: center; min-height: 56px; color: var(--white); font: 600 1.125rem/1.2 var(--font-body); text-decoration: none; border-bottom: 1px solid var(--line-on-dark); }
+.menu-links a[aria-current="page"] { color: var(--volt); }
+.menu-links a.btn { color: var(--ink); justify-content: center; border-bottom: 0; margin-top: var(--s4); }
+.menu-tag { margin-left: var(--s3); background: var(--volt); color: var(--ink); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+.nav a[aria-current="page"] { color: var(--white); }
+@media (min-width: 820px) and (max-width: 979px) { .nav { display: none; } }
+@media (max-width: 1099px) { .nav .nav-xwide { display: none; } }
+@media (min-width: 980px) { .menu-btn, .menu-panel { display: none !important; } }

@@ -24,6 +24,24 @@
     stripeReady: !isPlaceholder(C.stripePaymentLink),
   };
 
+
+  // Header menu (phones and tablets)
+  (function () {
+    var btn = document.querySelector(".menu-btn");
+    var panel = document.getElementById("site-menu");
+    if (!btn || !panel) return;
+    function setOpen(open) {
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+      panel.hidden = !open;
+    }
+    btn.addEventListener("click", function () { setOpen(panel.hidden); });
+    panel.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); btn.focus(); } });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !e.target.closest(".site-header")) setOpen(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 980) setOpen(false); });
+  })();
+
   // Year in footer
   qsa("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
@@ -264,7 +282,7 @@
   try {
     var draft = JSON.parse(window.localStorage.getItem("scoutscope_draft") || "null");
     if (draft && Date.now() - draft.at < 7 * 24 * 3600 * 1000) {
-      qsa(".header-cta .btn[href='start']").forEach(function (b) { b.textContent = "Finish order"; });
+      qsa(".header-cta .btn[href='start'], .menu-order").forEach(function (b) { b.textContent = "Finish order"; });
     }
   } catch (e) {}
 
