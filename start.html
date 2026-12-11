@@ -197,13 +197,16 @@
               <p class="error-msg" id="err-veo_link"></p>
             </div>
             <div class="field upload-alt" data-field="footage_upload">
-              <p class="upload-alt-title"><strong>Have the video file instead?</strong> Upload it here. Full games are fine, no account needed.</p>
-              <a class="btn btn-dark" id="footage-upload-link" href="https://www.dropbox.com/request/22bssjrr586glmk08t78" target="_blank" rel="noopener">Upload video file</a>
-              <p class="hint">Opens a secure upload page in a new tab. Put the player&rsquo;s name in the name box there, keep that tab open until the upload finishes, then come back here.</p>
-              <label class="check">
-                <input type="checkbox" id="footage_uploaded" name="footage_uploaded">
-                <span>I uploaded my footage file</span>
-              </label>
+              <p class="upload-alt-title"><strong>Have the video file instead?</strong> Upload it here. Full games are fine.</p>
+              <input type="file" id="footage_file" accept="video/*,.mp4,.mov,.m4v,.avi,.mkv,.mts" hidden>
+              <button type="button" class="btn btn-dark" id="footage-pick">Choose video file</button>
+              <div class="upload-status" id="footage-status" hidden>
+                <p class="upload-name" id="footage-name"></p>
+                <div class="upload-bar" aria-hidden="true"><span id="footage-bar"></span></div>
+                <p class="hint" id="footage-msg" aria-live="polite"></p>
+                <button type="button" class="file-remove" id="footage-cancel" style="justify-self:start;padding:0">Remove</button>
+              </div>
+              <p class="hint" id="footage-hint">The upload starts right away, so you can keep filling in the form. Keep this page open until it says done.</p>
             </div>
             <p class="error-msg" id="err-footage"></p>
             <div class="field" data-field="game_details">
@@ -297,6 +300,7 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/vendor/tus.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/footage-upload.js"></script>
   <script src="assets/js/intake.js"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943ac2a8a9004751afaca807c9632193"}'></script>
 </body>

@@ -2325,3 +2325,9 @@ body:has(.panel-center) .page-head .container {
     margin-top: var(--s3);
   }
 }
+.upload-status{display:grid;gap:8px;width:100%}
+.upload-name{margin:0;font-weight:600;word-break:break-all}
+.upload-bar{height:8px;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
+.upload-bar span{display:block;height:100%;width:0;background:#e2b13c;transition:width .3s}
+.upload-status.is-done .upload-bar span{background:#2f8f4e}
+.upload-status.is-error .hint{color:#b3261e}
