@@ -1692,13 +1692,25 @@ h3 {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: #000;
   overflow: hidden;
   display: grid;
   place-items: center;
 }
+.intro-black {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+.intro-lens {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 0 300vmax #000;
+  will-change: transform;
+  pointer-events: none;
+}
 .intro-cam {
-  width: min(86vw, 480px);
+  position: relative;
+  width: min(62vw, 240px);
 }
 .intro-logo {
   display: block;
@@ -1945,3 +1957,342 @@ h3 {
 .tapes-cta h2 { font-size: clamp(2rem, 6vw, 3rem); }
 .nav a { white-space: nowrap; }
 @media (max-width: 979px) { .nav .nav-wide { display: none; } }
+
+/* ---------- Audit 2026-12-10 fixes ---------- */
+
+/* Calmer, premium motion on everything interactive */
+.btn,
+.reel-pick,
+.sample-play span,
+.nav a,
+.header-link {
+  transition-duration: 0.22s;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+  transition-duration: 0.08s;
+}
+
+/* Sticky footer: short pages never leave a band under the footer */
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+body > main {
+  flex: 1 0 auto;
+}
+
+/* Header: a Tapes link on screens where the nav is hidden */
+.header-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--s2);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--white);
+  text-decoration: none;
+}
+.header-link:hover {
+  color: var(--volt);
+}
+@media (min-width: 980px) {
+  .header-link {
+    display: none;
+  }
+}
+
+/* Hero: the reel sits right under the headline on phones, beside the copy on desktop */
+.hero::before {
+  display: none !important;
+}
+.hero h1 {
+  text-wrap: balance;
+}
+.hero-copy {
+  display: contents;
+}
+.hero-grid {
+  gap: var(--s5);
+  justify-items: start;
+}
+.hero-grid > .hero-copy > * {
+  grid-column: 1;
+  min-width: 0;
+}
+.hero .cover-wrap {
+  width: 100%;
+  justify-items: start;
+  margin-block: var(--s2);
+}
+.cover-real video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: var(--ink-2);
+}
+.hero-proof {
+  font-size: 0.9375rem;
+  color: var(--muted-on-dark);
+  max-width: 34rem;
+}
+.hero-proof strong {
+  color: var(--white);
+  font-weight: 600;
+}
+@media (max-width: 899px) {
+  .cover-real {
+    transform: none;
+  }
+  .hero .slash::after {
+    left: 0;
+  }
+}
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    column-gap: var(--s8);
+    row-gap: var(--s5);
+    align-content: center;
+  }
+  .hero-grid > .hero-copy > .cover-wrap {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+    margin: 0;
+  }
+  .hero-actions {
+    flex-wrap: nowrap;
+  }
+  .hero-actions .btn {
+    white-space: nowrap;
+  }
+}
+
+/* Samples without JavaScript: a real tape, never a "coming soon" card */
+.samples-static {
+  display: grid;
+  gap: var(--s3);
+  max-width: 720px;
+}
+.samples-static-media {
+  display: block;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.samples-static-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Phone player list: one clean column of rows, not a grid of pills */
+@media (max-width: 899px) {
+  .reel-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .reel-pick {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    min-height: 48px;
+    padding: var(--s2) var(--s2);
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .reel-pick span {
+    display: block;
+    font-size: 0.8125rem;
+    text-align: right;
+  }
+  .reel-pick[aria-pressed="true"] {
+    padding-left: var(--s3);
+    box-shadow: inset 4px 0 0 var(--volt);
+  }
+}
+
+/* Price card: no coloured top rule */
+.price-card::before {
+  display: none;
+}
+
+/* FAQ: rule-separated rows instead of identical boxes */
+.faq {
+  gap: 0;
+  border-top: 2px solid var(--ink);
+}
+.faq details {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.faq summary {
+  padding: var(--s4) 0;
+}
+.faq details > div {
+  padding: 0 0 var(--s5);
+  max-width: 62ch;
+}
+
+/* Full tapes: clean cover with one play button until the first play */
+.tape-media {
+  position: relative;
+}
+.tapes-section {
+  margin-top: 0;
+}
+.page-head {
+  margin-bottom: var(--s4);
+}
+.panel-center {
+  margin-inline: 0;
+}
+
+/* Footer links: comfortable touch targets */
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* 404 */
+.nf-mark {
+  width: 96px;
+  height: auto;
+}
+.not-found {
+  background: var(--ink);
+  color: var(--white);
+}
+.not-found .lede {
+  color: var(--muted-on-dark);
+}
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  justify-content: center;
+}
+.not-found .btn-dark {
+  --btn-bg: transparent;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.nf-home {
+  color: var(--muted-on-dark);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header-cta .btn {
+  white-space: nowrap;
+}
+@media (max-width: 479px) {
+  .price-tag {
+    display: none;
+  }
+}
+.tape-media .sample-play {
+  place-items: end start;
+  padding: var(--s4);
+}
+.tape-media .sample-play span {
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.brand {
+  min-height: 44px;
+}
+.reel-full {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Full tapes: back and forward 5 seconds */
+.tape-body.has-skip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--s4);
+  align-items: center;
+}
+.tape-body.has-skip > :not(.tape-skip) {
+  grid-column: 1;
+}
+.tape-skip {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  gap: var(--s2);
+}
+.tape-skip button {
+  all: unset;
+  box-sizing: border-box;
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tape-skip button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--white);
+}
+.tape-skip button:focus-visible {
+  outline: 3px solid var(--volt);
+  outline-offset: 2px;
+}
+
+/* Round 2: the reel carries the hero on desktop, square to the page */
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .hero .cover-real {
+    transform: none;
+    max-width: none;
+  }
+  .hero .cover-real:hover,
+  .hero .cover-real:focus-visible {
+    transform: none;
+  }
+}
+/* FAQ answers ease open instead of snapping */
+.faq details[open] > div {
+  animation: faq-open 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes faq-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 900px) {
+  .hero h1 {
+    font-size: clamp(3.5rem, 5.4vw, 4.75rem);
+  }
+}

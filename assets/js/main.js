@@ -96,6 +96,10 @@
     stage.textContent = "";
     stage.appendChild(node);
     if (node.focus) node.focus({ preventScroll: true });
+    if (sample.type === "mp4" && node.play) {
+      var started = node.play();
+      if (started && started.catch) started.catch(function () {});
+    }
     if (sample.type === "mp4") {
       node.addEventListener("ended", function () {
         node.controls = false;
@@ -247,30 +251,134 @@
 
   renderSamples();
 
-  // Phone keyboard: after a field gets focus, make sure it sits above the keyboard.
+  // Hero reel: still poster for reduced motion, and paused while off screen.
+  var reel = document.querySelector(".hero-reel");
+  if (reel) {
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) {
+      reel.removeAttribute("autoplay");
+      reel.pause();
+    } else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            var pr = reel.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          } else {
+            reel.pause();
+          }
+        });
+      }).observe(reel);
+    }
+  }
+
+  // Full tapes: a clean cover with one play button; browser controls appear after the first play.
+  // Posters further down the tapes page load only when they come near the screen.
+  var lazyPosters = qsa("video[data-poster]");
+  if (lazyPosters.length) {
+    var setPoster = function (v) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); };
+    if ("IntersectionObserver" in window) {
+      var po = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { setPoster(en.target); po.unobserve(en.target); }
+        });
+      }, { rootMargin: "600px 0px" });
+      lazyPosters.forEach(function (v) { po.observe(v); });
+    } else {
+      lazyPosters.forEach(setPoster);
+    }
+  }
+
+  qsa(".tape video").forEach(function (v) {
+    var wrap = document.createElement("div");
+    wrap.className = "tape-media";
+    v.parentNode.insertBefore(wrap, v);
+    wrap.appendChild(v);
+    v.controls = false;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sample-play";
+    b.setAttribute("aria-label", "Play " + (v.getAttribute("aria-label") || "tape"));
+    var circle = document.createElement("span");
+    circle.appendChild(icon("play"));
+    b.appendChild(circle);
+    function start() {
+      if (!b.isConnected) return;
+      v.controls = true;
+      b.remove();
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+    b.addEventListener("click", function () {
+      start();
+      v.focus({ preventScroll: true });
+    });
+    wrap.appendChild(b);
+
+    // Back and forward 5 seconds, next to the player's name.
+    var body = v.closest(".tape") && v.closest(".tape").querySelector(".tape-body");
+    if (!body) return;
+    var row = document.createElement("div");
+    row.className = "tape-skip";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "Skip");
+    [[-5, "\u22125s", "Back 5 seconds"], [5, "+5s", "Forward 5 seconds"]].forEach(function (d) {
+      var sb = document.createElement("button");
+      sb.type = "button";
+      sb.textContent = d[1];
+      sb.setAttribute("aria-label", d[2]);
+      sb.addEventListener("click", function () {
+        start();
+        var to = (v.currentTime || 0) + d[0];
+        if (isFinite(v.duration)) to = Math.min(to, v.duration - 0.1);
+        v.currentTime = Math.max(0, to);
+      });
+      row.appendChild(sb);
+    });
+    body.classList.add("has-skip");
+    body.appendChild(row);
+  });
+
+  // Phone keyboard: track the visible height (--vv-h, .kb-open) and keep the focused field
+  // centred in what is left of the screen, after focus and whenever the keyboard resizes.
   var vv = window.visualViewport;
-  if (vv && window.matchMedia("(pointer: coarse)").matches) {
+  var root = document.documentElement;
+  function visibleHeight() {
+    var css = parseFloat(getComputedStyle(root).getPropertyValue("--vv-h"));
+    var h = vv ? vv.height : window.innerHeight;
+    return css > 0 ? Math.min(css, h) : h;
+  }
+  function typingField(el) {
+    return el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && el.type !== "checkbox" && el.type !== "file" && el.type !== "hidden";
+  }
+  function keepVisible() {
+    var el = document.activeElement;
+    if (!typingField(el)) return;
+    var header = document.querySelector(".site-header");
+    var top = (vv ? vv.offsetTop : 0) + (header ? header.offsetHeight : 0) + 12;
+    var bottom = (vv ? vv.offsetTop : 0) + visibleHeight() - 16;
+    var field = el.closest(".field") || el;
+    var r = field.getBoundingClientRect();
+    if (r.top >= top && r.bottom <= bottom) return;
+    var target;
+    if (r.height > bottom - top) target = r.top - top; // taller than the gap: show its top
+    else target = r.top - (top + (bottom - top - r.height) / 2); // centre it
+    window.scrollBy({ top: target, behavior: "auto" });
+  }
+  if (window.matchMedia("(pointer: coarse)").matches) {
     document.addEventListener("focusin", function (e) {
-      var el = e.target;
-      if (!el || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.type === "checkbox" || el.type === "file") return;
-      function keepVisible() {
-        if (document.activeElement !== el) return;
-        var r = el.getBoundingClientRect();
-        var top = vv.offsetTop + 84; // below the sticky header
-        var bottom = vv.offsetTop + vv.height - 24;
-        var shift = 0;
-        if (r.bottom > bottom) shift = r.bottom - bottom;
-        if (r.top - shift < top) shift = r.top - top;
-        if (shift) window.scrollBy(0, shift);
-      }
-      setTimeout(keepVisible, 300);
-      vv.addEventListener("resize", function onResize() {
-        if (document.activeElement !== el) {
-          vv.removeEventListener("resize", onResize);
-          return;
-        }
+      if (!typingField(e.target)) return;
+      setTimeout(keepVisible, 60);
+      setTimeout(keepVisible, 350);
+    });
+    if (vv) {
+      vv.addEventListener("resize", function () {
+        var open = vv.height < window.innerHeight * 0.8;
+        root.classList.toggle("kb-open", open);
+        if (open) root.style.setProperty("--vv-h", Math.round(vv.height) + "px");
+        else root.style.removeProperty("--vv-h");
         keepVisible();
       });
-    });
+    }
   }
 })();

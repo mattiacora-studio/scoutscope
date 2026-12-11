@@ -34,15 +34,23 @@
   </header>
   <main class="not-found">
     <div class="container">
+      <img class="nf-mark" id="nf-mark" alt="" width="96" height="54">
       <h1>Offside</h1>
-      <p class="lede">That page does not exist. Head back to the start.</p>
-      <a class="btn btn-lg" id="home-link" href="/">Back to the site</a>
+      <p class="lede">That page does not exist. Pick up the play from here.</p>
+      <div class="nf-actions">
+        <a class="btn btn-lg" id="order-link" href="/start.html">Order your tape &middot; $99</a>
+        <a class="btn btn-lg btn-dark" id="tapes-link" href="/tapes.html">See the tapes</a>
+      </div>
+      <a class="nf-home" id="home-link" href="/">Back to the home page</a>
     </div>
   </main>
   <script>
     document.getElementById("brand-link").href = window.__ROOT;
     document.getElementById("home-link").href = window.__ROOT;
     document.getElementById("brand-mark").src = window.__ROOT + "assets/img/logo-mark.png";
+    document.getElementById("nf-mark").src = window.__ROOT + "assets/img/logo-mark.png";
+    document.getElementById("order-link").href = window.__ROOT + "start.html";
+    document.getElementById("tapes-link").href = window.__ROOT + "tapes.html";
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943ac2a8a9004751afaca807c9632193"}'></script>
 </body>

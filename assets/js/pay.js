@@ -27,6 +27,13 @@
 
   if (!UUID_RE.test(ref)) {
     missing.hidden = false;
+    var head = document.querySelector(".page-head");
+    if (head) {
+      var eb = head.querySelector(".eyebrow");
+      var h1 = head.querySelector("h1");
+      if (eb) eb.textContent = "Payment";
+      if (h1) h1.textContent = "Order not found";
+    }
     return;
   }
 

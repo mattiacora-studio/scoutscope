@@ -18,6 +18,29 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="canonical" href="https://scoutscopefc.com/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Soccer highlight video",
+    "serviceType": "Soccer highlight video editing",
+    "description": "A 2 to 5 minute soccer highlight video, edited by hand from your game footage, with a custom cover and one round of revisions. Sent as a YouTube link, usually within 2 to 5 days.",
+    "url": "https://scoutscopefc.com/",
+    "provider": {
+      "@type": "Organization",
+      "name": "Scoutscope",
+      "url": "https://scoutscopefc.com/",
+      "logo": "https://scoutscopefc.com/assets/img/logo.png",
+      "sameAs": ["https://www.instagram.com/scoutscopefc/"]
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "99.00",
+      "priceCurrency": "USD",
+      "url": "https://scoutscopefc.com/start.html"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,7 +59,8 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="header-cta">
-        <a class="btn btn-sm" href="start.html">Order &middot; $99</a>
+        <a class="header-link" href="tapes.html">Tapes</a>
+        <a class="btn btn-sm" href="start.html">Order<span class="price-tag"> &middot; $99</span></a>
       </div>
     </div>
   </header>
@@ -47,23 +71,19 @@
         <div class="hero-copy">
           <span class="eyebrow">Soccer highlight videos</span>
           <h1 id="hero-title">Highlight tapes built to get you <span class="slash">seen.</span></h1>
-          <p class="lede">Send us your game footage. We cut it into a clean, recruiting-ready highlight video.</p>
+          <figure class="cover-wrap">
+            <a class="cover-real" href="#samples" aria-label="Watch sample tapes">
+              <video class="hero-reel" src="assets/img/hero-reel.mp4" poster="assets/img/hero-reel.jpg" width="960" height="540" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+            </a>
+            <figcaption class="cover-caption">The opening of Kylie Nadaner's tape, Orlando Pride.</figcaption>
+          </figure>
+          <p class="lede">Send a link to your game. We cut it by hand into a clean, recruiting-ready highlight video.</p>
           <div class="hero-actions">
             <a class="btn btn-lg" href="start.html">Order your tape &middot; $99</a>
             <a class="btn btn-lg btn-ghost" href="#samples">See the work</a>
           </div>
-          <ul class="hero-points" role="list">
-            <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg>Send a Veo, Hudl, Drive or Dropbox link</li>
-                        <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg>Edited by a person, never AI</li>
-          </ul>
+          <p class="hero-proof">Tapes for players at <strong>Orlando Pride</strong> and <strong>Florida Gulf Coast University</strong>.</p>
         </div>
-
-        <figure class="cover-wrap">
-          <a class="cover-real" href="#samples" aria-label="Watch sample tapes">
-            <img src="assets/img/cover-example.jpg" width="960" height="540" alt="Highlight video cover for Ethan Patel, with his photo, positions, class year, height and GPA" fetchpriority="high">
-          </a>
-          <figcaption class="cover-caption">A real Scoutscope cover. Every video opens with one made for the player.</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -71,7 +91,7 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">How it works</span>
-          <h2 id="how-title">Three steps.</h2>
+          <h2 id="how-title">Link in. Tape out.</h2>
         </div>
         <ol class="steps" role="list">
           <li class="step">
@@ -98,16 +118,14 @@
         <div class="section-head">
           <span class="eyebrow">The work</span>
           <h2 id="samples-title">Tapes we have <span class="slash">made</span></h2>
-          <p class="lede">The opening of nine real tapes. Pick a player to watch, or see <a href="tapes.html">the full tapes</a>.</p>
+          <p class="lede">Pick a player to watch the opening of their tape, or see <a href="tapes.html">the full tapes</a>.</p>
         </div>
         <div id="sample-grid" class="sample-grid" hidden></div>
-        <div id="samples-empty" class="samples-empty">
-          <h3>Sample tapes are coming soon</h3>
-          <p>Want to see an example before you order? Send us a message and we will share one.</p>
-          <a class="btn" data-instagram href="https://www.instagram.com/scoutscopefc/" target="_blank" rel="noopener">
-            <svg width="22" height="22" aria-hidden="true"><use href="assets/img/icons.svg#insta"></use></svg>
-            Message <span data-handle>@scoutscopefc</span>
+        <div id="samples-empty" class="samples-static">
+          <a class="samples-static-media" href="tapes.html#kylie-nadaner">
+            <img src="assets/samples/kylie-nadaner.jpg" width="960" height="540" alt="Highlight video cover for Kylie Nadaner, Orlando Pride" loading="lazy">
           </a>
+          <p><strong>Kylie Nadaner</strong>, Orlando Pride. <a href="tapes.html">Watch the full tapes</a>.</p>
         </div>
       </div>
     </section>
@@ -194,7 +212,7 @@
       <div class="container cta-inner">
         <h2 id="cta-title">Ready to get seen?</h2>
         <p>Have your footage link ready.</p>
-        <a class="btn btn-dark btn-lg" href="start.html">Order your tape &middot; $99</a>
+        <a class="btn btn-dark btn-lg" href="start.html">Order your tape</a>
       </div>
     </section>
   </main>

@@ -22,7 +22,14 @@
         <img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="50" height="28">
         <span class="brand-name">Scoutscope</span>
       </a>
-      <div class="header-cta"><a class="btn btn-sm" href="start.html">Order &middot; $99</a></div>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#samples">The work</a>
+        <a class="nav-wide" href="tapes.html" aria-current="page">Full tapes</a>
+        <a href="index.html#included">What you get</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <div class="header-cta"><a class="btn btn-sm" href="start.html">Order<span class="price-tag"> &middot; $99</span></a></div>
     </div>
   </header>
 
@@ -53,42 +60,42 @@
           </div>
         </article>
         <article class="tape" id="domenic-bellissimo">
-          <video controls playsinline preload="none" poster="assets/samples/domenic-bellissimo.jpg" src="assets/full/domenic-bellissimo.mp4" aria-label="Full highlight tape for Domenic Bellissimo"></video>
+          <video controls playsinline preload="none" data-poster="assets/samples/domenic-bellissimo.jpg" src="assets/full/domenic-bellissimo.mp4" aria-label="Full highlight tape for Domenic Bellissimo"></video>
           <div class="tape-body">
             <h2>Domenic Bellissimo</h2>
             <p>English and Italian cuts</p>
           </div>
         </article>
         <article class="tape" id="august-arias">
-          <video controls playsinline preload="none" poster="assets/samples/august-arias.jpg" src="assets/full/august-arias.mp4" aria-label="Full highlight tape for August Arias"></video>
+          <video controls playsinline preload="none" data-poster="assets/samples/august-arias.jpg" src="assets/full/august-arias.mp4" aria-label="Full highlight tape for August Arias"></video>
           <div class="tape-body">
             <h2>August Arias</h2>
             <p>Striker / Winger / CAM</p>
           </div>
         </article>
         <article class="tape" id="sacha-serog">
-          <video controls playsinline preload="none" poster="assets/samples/sacha-serog.jpg" src="assets/full/sacha-serog.mp4" aria-label="Full highlight tape for Sacha Serog"></video>
+          <video controls playsinline preload="none" data-poster="assets/samples/sacha-serog.jpg" src="assets/full/sacha-serog.mp4" aria-label="Full highlight tape for Sacha Serog"></video>
           <div class="tape-body">
             <h2>Sacha Serog</h2>
             <p>Right back</p>
           </div>
         </article>
         <article class="tape" id="ethan-patel">
-          <video controls playsinline preload="none" poster="assets/samples/ethan-patel.jpg" src="assets/full/ethan-patel.mp4" aria-label="Full highlight tape for Ethan Patel"></video>
+          <video controls playsinline preload="none" data-poster="assets/samples/ethan-patel.jpg" src="assets/full/ethan-patel.mp4" aria-label="Full highlight tape for Ethan Patel"></video>
           <div class="tape-body">
             <h2>Ethan Patel</h2>
             <p>Right back / Left back &middot; Class of 2026</p>
           </div>
         </article>
         <article class="tape" id="bailey-stringer">
-          <video controls playsinline preload="none" poster="assets/samples/bailey-stringer.jpg" src="assets/full/bailey-stringer.mp4" aria-label="Full highlight tape for Bailey Stringer"></video>
+          <video controls playsinline preload="none" data-poster="assets/samples/bailey-stringer.jpg" src="assets/full/bailey-stringer.mp4" aria-label="Full highlight tape for Bailey Stringer"></video>
           <div class="tape-body">
             <h2>Bailey Stringer</h2>
             <p>Striker</p>
           </div>
         </article>
         <article class="tape" id="filip-kiritsis">
-          <video controls playsinline preload="none" poster="assets/samples/filip-kiritsis.jpg" src="assets/full/filip-kiritsis.mp4" aria-label="Full highlight tape for Filip Kiritsis"></video>
+          <video controls playsinline preload="none" data-poster="assets/samples/filip-kiritsis.jpg" src="assets/full/filip-kiritsis.mp4" aria-label="Full highlight tape for Filip Kiritsis"></video>
           <div class="tape-body">
             <h2>Filip Kiritsis</h2>
             <p>Midfielder / Winger</p>
@@ -105,10 +112,19 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <p class="fineprint">&copy; <span data-year>2026</span> Scoutscope.</p>
+      <div style="display:grid;gap:12px">
+        <a class="brand" href="index.html" aria-label="Scoutscope home">
+          <img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="50" height="28">
+          <span class="brand-name">Scoutscope</span>
+        </a>
+        <p class="fineprint">Scoutscope is not affiliated with Veo, Hudl, Google, Dropbox, YouTube or any club, school or league. Names are used only to describe what we work with. &copy; <span data-year>2026</span> Scoutscope.</p>
+      </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="index.html">Home</a>
+        <a href="tapes.html">Full tapes</a>
+        <a data-instagram href="https://www.instagram.com/scoutscopefc/" target="_blank" rel="noopener">Instagram</a>
+        <a data-email href="#" hidden></a>
         <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
       </nav>
     </div>
   </footer>

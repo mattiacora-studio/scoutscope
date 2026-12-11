@@ -349,7 +349,7 @@
     need("player_first", "Enter the player's first name.");
     need("player_last", "Enter the player's last name.");
     need("position", "Choose a position.");
-    need("grad_year", "Choose a graduation year, or Not sure.");
+    need("grad_year", "Choose a year, or Not sure or not applicable.");
     need("jersey", "Enter the jersey number so we can find your player.");
     need("kit_color", "Enter the kit color worn in the footage.");
     need("club", "Enter the club or team.");
