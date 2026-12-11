@@ -2475,3 +2475,39 @@ body:has(.panel-center) .page-head .container {
 .pos-drop .pos span, .pos-drop .pos input:checked + span { background: none; border: 0; color: var(--ink); padding: 0; min-height: 0; }
 .pos-drop .pos input:checked + span::before { content: none; }
 .field.invalid .pos-drop > summary { border-color: #b3261e; }
+
+/* ---------- Coach directory ---------- */
+.dir { padding-block: var(--s7) var(--s9); }
+.dir h1 { font-size: clamp(2.5rem, 9vw, 4rem); margin-bottom: var(--s3); }
+.dir-lede { color: #33302a; max-width: 640px; }
+.dir-tools { display: grid; gap: var(--s4); margin-top: var(--s6); }
+.dir-search label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: var(--s2); }
+.dir-search .input { width: 100%; max-width: 560px; font-size: 16px; }
+.dir-levels { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.dir-chip { min-height: 44px; padding: 0 var(--s4); border: 1px solid #b3b0a6; border-radius: 999px; background: var(--white); color: var(--text); font: 700 1rem/1 var(--font-body); cursor: pointer; }
+.dir-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--volt); }
+.dir-chip:focus-visible, .dir-copy:focus-visible { outline: 3px solid var(--volt-deep); outline-offset: 2px; }
+.dir-count { margin-top: var(--s5); color: var(--muted); font-size: 0.9375rem; }
+.dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--s4); margin-top: var(--s3); }
+.dir-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: var(--s5); display: grid; gap: var(--s4); align-content: start; min-width: 0; }
+.dir-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
+.dir-school { font-size: 1.5rem; line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+.dir-level { flex: none; font: 800 0.8125rem/1 var(--font-body); letter-spacing: 0.04em; background: var(--ink); color: var(--volt); padding: 6px 10px; border-radius: 999px; }
+.dir-person { display: grid; gap: 2px; min-width: 0; }
+.dir-role { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.dir-name { font-weight: 600; }
+.dir-email-row { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.dir-email { color: var(--text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; min-width: 0; padding-block: 8px; }
+.dir-copy { flex: none; min-height: 44px; min-width: 64px; padding: 0 var(--s3); border: 1px solid #b3b0a6; border-radius: 10px; background: var(--paper); font: 600 0.875rem/1 var(--font-body); cursor: pointer; }
+.dir-copy.is-done { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.dir-tag { justify-self: start; font-size: 0.8125rem; color: var(--muted); background: var(--paper-2); padding: 3px 8px; border-radius: 6px; }
+.dir-tag-warn { background: #fdf3d9; color: #6b4a00; }
+.dir-noemail { color: var(--muted); font-size: 0.9375rem; }
+.dir-note { font-size: 0.875rem; color: #6b4a00; background: #fdf3d9; padding: var(--s2) var(--s3); border-radius: 8px; }
+.dir-source { font-size: 0.9375rem; font-weight: 600; color: var(--text); text-underline-offset: 3px; padding-block: 8px; justify-self: start; }
+.dir-empty { margin-top: var(--s5); color: var(--muted); }
+.dir-help, .dir-about { max-width: 720px; margin-top: var(--s8); }
+.dir-help h2, .dir-about h2 { font-size: 1.75rem; margin-bottom: var(--s3); }
+.dir-help ul { padding-left: 1.25rem; display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+.dir-help li, .dir-help p, .dir-about p { color: #33302a; }
+.dir-about p + p { margin-top: var(--s3); }
