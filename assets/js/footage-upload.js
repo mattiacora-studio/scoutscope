@@ -59,14 +59,23 @@
     msg.textContent = "Uploading " + pct + "% of " + gb(j.file.size) + ". Keep this page open.";
   }
   function start(file) {
+    var first = ((el("player_first") || {}).value || "").trim(), last = ((el("player_last") || {}).value || "").trim();
+    if (!first || !last) {
+      input.value = "";
+      setState("error", "Please enter the player's first and last name above first, so we can match the video to them.");
+      nameEl.textContent = "";
+      var f = el(first ? "player_last" : "player_first");
+      if (f) { f.focus({ preventScroll: true }); window.scrollTo({ top: window.scrollY + f.getBoundingClientRect().top - 140, behavior: "smooth" }); }
+      return;
+    }
     if (file.size > MAX_GB * 1e9) { setState("error", "That file is over " + MAX_GB + " GB. Please paste a link instead."); return; }
     var j = job = { file: file, sent: 0, live: {}, xhrs: [], parts: [], cancelled: false };
     nameEl.textContent = file.name;
     bar.style.width = "0%";
     setState("uploading", "Starting upload...");
-    var player = ((el("player_first") || {}).value || "") + " " + ((el("player_last") || {}).value || "");
+    var player = first + " " + last;
     call("/start", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: file.name, size: file.size, type: file.type, player: player.trim() }) })
+      body: JSON.stringify({ name: file.name, size: file.size, type: file.type, player: player }) })
       .then(function (d) {
         j.key = d.key; j.uploadId = d.uploadId;
         var total = Math.ceil(file.size / PART), next = 1;
