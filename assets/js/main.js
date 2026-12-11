@@ -179,9 +179,14 @@
       capName.textContent = s.title || "Highlight video";
       capMeta.textContent = s.meta || "";
       capMeta.hidden = !s.meta;
-      var full = /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(s.full || "") ? s.full : "";
+      var fullLocal = /^tapes\.html#[a-z0-9-]+$/.test(s.full || "");
+      var full = fullLocal || /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(s.full || "") ? s.full : "";
       capFull.hidden = !full;
-      if (full) capFull.href = full;
+      if (full) {
+        capFull.href = full;
+        if (fullLocal) { capFull.removeAttribute("target"); capFull.removeAttribute("rel"); }
+        else { capFull.target = "_blank"; capFull.rel = "noopener"; }
+      }
 
       stage.textContent = "";
       if (play) {
