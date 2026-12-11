@@ -130,6 +130,27 @@
     return s === "" ? null : s;
   }
 
+  function positionBoxes() {
+    return Array.prototype.slice.call(form.querySelectorAll('input[name="position"]'));
+  }
+  function positions() {
+    return positionBoxes().filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join(", ");
+  }
+  function uploadedKeys() {
+    return (window.ssFootage && window.ssFootage.keys) || [];
+  }
+
+  // People paste "www.…" or "veo.co/…" as often as full links, so add https:// for them.
+  function fixLink() {
+    var el = $("veo_link");
+    var v = String(el.value || "").trim();
+    if (!v) return;
+    if (/^http:\/\//i.test(v)) v = "https://" + v.slice(7);
+    else if (!/^[a-z][a-z0-9+-]*:\/\//i.test(v) && /^[^\s\/]+\.[a-z]{2,}([\/?#:]|$)/i.test(v)) v = "https://" + v;
+    el.value = v;
+  }
+  $("veo_link").addEventListener("blur", fixLink);
+
   function supabaseBase() {
     return String(C.supabaseUrl || "").replace(/\/+$/, "");
   }
@@ -348,13 +369,12 @@
 
     need("player_first", "Enter the player's first name.");
     need("player_last", "Enter the player's last name.");
-    need("position", "Choose a position.");
+    if (!positions()) errors.push(["position", "Choose at least one position."]);
     need("grad_year", "Choose a year, or Not sure or not applicable.");
     need("jersey", "Enter the jersey number so we can find your player.");
     if (val("jersey") && !/^\d{1,3}$/.test(val("jersey"))) {
       errors.push(["jersey", "Use numbers only, like 7 or 23."]);
     }
-    need("kit_color", "Enter the kit color worn in the footage.");
     need("club", "Enter the club or team.");
     need("parent_name", "Enter your full name.");
 
@@ -378,21 +398,24 @@
       errors.push(["player_instagram", "Enter just the handle, like scoutscopefc."]);
     }
 
+    fixLink();
     var veo = val("veo_link");
     if (veo) {
       var urlOk = false;
       try {
         var u = new URL(veo);
-        urlOk = u.protocol === "https:" && u.hostname.indexOf(".") > 0;
+        urlOk = u.protocol === "https:" && u.hostname.indexOf(".") > 0 && !/\s/.test(veo);
       } catch (e) {
         urlOk = false;
       }
-      if (!urlOk) errors.push(["veo_link", "Paste the full link, starting with https://"]);
+      if (!urlOk) errors.push(["veo_link", "That does not look like a link. Copy it from your browser and paste it here."]);
     }
 
     var up = window.ssFootage || {};
     if (up.state === "uploading") {
       errors.push(["veo_link", "Your video is still uploading. Please wait until it says done, then submit."]);
+    } else if (up.state === "error") {
+      errors.push(["veo_link", "One of your videos did not upload. Tap Try again or Remove next to it."]);
     } else if (!veo && footageFiles.length === 0 && up.state !== "done") {
       errors.push(["veo_link", "Paste a link to your game footage, or upload the video file below."]);
     }
@@ -608,18 +631,17 @@
       id: state.id,
       player_first: val("player_first"),
       player_last: val("player_last"),
-      position: val("position"),
+      position: positions(),
       grad_year: gradRaw && gradRaw !== "unsure" ? Number(gradRaw) : null,
       club: val("club"),
       jersey: val("jersey"),
-      kit_color: val("kit_color"),
       gpa: val("gpa") ? Number(val("gpa")) : null,
       height: orNull(val("height")),
       foot: orNull(val("foot")),
       player_instagram: orNull(ig),
       achievements: orNull(val("achievements")),
       veo_link: orNull(val("veo_link")),
-      game_details: orNull(((window.ssFootage || {}).state === "done" ? "[Uploaded file: " + window.ssFootage.key + "] " : "") + val("game_details")),
+      game_details: orNull(uploadedKeys().map(function (k) { return "[Uploaded file: " + k + "] "; }).join("") + val("game_details")),
       parent_name: val("parent_name"),
       parent_email: val("parent_email"),
       parent_phone: orNull(val("parent_phone")),
@@ -673,10 +695,24 @@
     } catch (e) {
       /* storage can be blocked, pay page still works with just the id */
     }
-    progressTitle.textContent = "Saved. Taking you to payment";
+    progressTitle.textContent = "Saved. Taking you to secure checkout";
     progressText.textContent = "Your details and footage are saved.";
     window.removeEventListener("beforeunload", warnLeave);
-    window.location.href = "pay.html?ref=" + encodeURIComponent(state.id);
+    window.location.href = checkoutUrl();
+  }
+
+  // Straight to Stripe. pay.html stays as the fallback and for links sent in reminders.
+  function checkoutUrl() {
+    var fallback = "pay.html?ref=" + encodeURIComponent(state.id);
+    if (!S.stripeReady) return fallback;
+    try {
+      var u = new URL(C.stripePaymentLink);
+      u.searchParams.set("client_reference_id", state.id);
+      u.searchParams.set("prefilled_email", state.row.parent_email);
+      return u.toString();
+    } catch (e) {
+      return fallback;
+    }
   }
 
   function warnLeave(e) {
@@ -702,6 +738,7 @@
       chain = chain.then(function () {
         return post("submissions", state.row).then(function () {
           state.rowSaved = true;
+          dropDraft();
           lockable.disabled = true;
         });
       });
@@ -801,9 +838,51 @@
     run();
   });
 
-  // If someone comes back with the browser Back button, start clean.
+  // Back button from checkout: show the pay page, so the order is not sent twice.
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted && state.rowSaved) window.location.reload();
+    if (e.persisted && state.rowSaved) window.location.replace("pay.html?ref=" + encodeURIComponent(state.id));
+  });
+
+  // ---------- saved draft ----------
+  // Answers stay in this browser for 7 days, so someone who leaves can come back and finish.
+  var DRAFT = "scoutscope_draft";
+  var DRAFT_FIELDS = ["player_first", "player_last", "grad_year", "jersey", "club", "veo_link", "game_details", "gpa", "height", "foot", "player_instagram", "achievements", "parent_name", "parent_email", "parent_phone"];
+
+  function saveDraft() {
+    if (state.rowSaved) return;
+    var d = { at: Date.now(), fields: {}, positions: positions(), uploads: (window.ssFootage && window.ssFootage.list) ? window.ssFootage.list() : [] };
+    var any = d.positions !== "" || d.uploads.length > 0;
+    DRAFT_FIELDS.forEach(function (id) {
+      var v = val(id);
+      if (v) { d.fields[id] = v; any = true; }
+    });
+    try {
+      if (any) window.localStorage.setItem(DRAFT, JSON.stringify(d));
+      else window.localStorage.removeItem(DRAFT);
+    } catch (e) { /* private browsing: nothing to save */ }
+  }
+  function dropDraft() {
+    try { window.localStorage.removeItem(DRAFT); } catch (e) {}
+  }
+  (function restoreDraft() {
+    var d = null;
+    try { d = JSON.parse(window.localStorage.getItem(DRAFT) || "null"); } catch (e) {}
+    if (!d || !d.at || Date.now() - d.at > 7 * 24 * 3600 * 1000) { dropDraft(); return; }
+    DRAFT_FIELDS.forEach(function (id) {
+      if (d.fields && d.fields[id] && $(id)) $(id).value = d.fields[id];
+    });
+    var picked = String(d.positions || "").split(", ");
+    positionBoxes().forEach(function (b) { b.checked = picked.indexOf(b.value) >= 0; });
+    if (d.uploads && d.uploads.length && window.ssFootage && window.ssFootage.restore) window.ssFootage.restore(d.uploads);
+    if (["gpa", "height", "foot", "player_instagram", "achievements"].some(function (id) { return val(id); })) $("more-details").open = true;
+    $("draft-note").hidden = false;
+  })();
+  form.addEventListener("input", saveDraft);
+  form.addEventListener("change", saveDraft);
+  document.addEventListener("ss:footage", saveDraft);
+  $("draft-clear").addEventListener("click", function () {
+    dropDraft();
+    window.location.reload();
   });
   (function () {
     function only(id, re, max) {

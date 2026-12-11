@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1211b">
   <link rel="canonical" href="https://scoutscopefc.com/start.html">
 </head>
 <body>
@@ -42,19 +42,20 @@
       <aside class="order-aside" aria-label="Order summary">
         <div class="summary">
           <div class="summary-top"><span>Highlight video</span><strong>$99</strong></div>
-          <p class="summary-line">Edited by hand, usually ready in 2 to 5 days.</p>
+          <p class="summary-line">Edited by hand, ready in 2 to 5 days.</p>
           <ul role="list">
             <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>2 to 5 minute highlight video, edited by hand, no AI</span></li>
             <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>Custom cover with your photo and details</span></li>
             <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>YouTube link, ready to send to coaches</span></li>
             <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>One round of revisions</span></li>
-            <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>Sent to your email, usually in 2 to 5 days</span></li>
+            <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><span>Sent to your email in 2 to 5 days</span></li>
           </ul>
           <p class="fine">A parent or guardian should fill this out for players under 18.</p>
         </div>
       </aside>
 
       <form id="order-form" novalidate autocomplete="on">
+        <p class="draft-note" id="draft-note" hidden><span>Welcome back. Your answers are still here, so you can finish your order.</span> <button type="button" id="draft-clear">Start over</button></p>
         <fieldset class="lockable" id="lockable">
           <legend class="visually-hidden">Order details</legend>
 
@@ -76,23 +77,22 @@
                 <p class="error-msg" id="err-player_last"></p>
               </div>
             </div>
-            <div class="grid-2">
-              <div class="field" data-field="position">
-                <label for="position">Position</label>
-                <select class="select" id="position" name="position" aria-describedby="err-position">
-                  <option value="">Choose one</option>
-                  <option>Goalkeeper</option>
-                  <option>Center back</option>
-                  <option>Fullback / wingback</option>
-                  <option>Defensive midfielder</option>
-                  <option>Central midfielder</option>
-                  <option>Attacking midfielder</option>
-                  <option>Winger</option>
-                  <option>Forward / striker</option>
-                  <option>Other</option>
-                </select>
-                <p class="error-msg" id="err-position"></p>
+            <div class="field" data-field="position" role="group" aria-labelledby="position-label">
+              <span class="label" id="position-label">Position <span class="opt">(pick all that apply)</span></span>
+              <div class="pos-list">
+                <label class="pos"><input type="checkbox" name="position" value="Goalkeeper" id="position" aria-describedby="err-position"><span>Goalkeeper</span></label>
+                <label class="pos"><input type="checkbox" name="position" value="Center back"><span>Center back</span></label>
+                <label class="pos"><input type="checkbox" name="position" value="Fullback / wingback"><span>Fullback / wingback</span></label>
+                <label class="pos"><input type="checkbox" name="position" value="Defensive midfielder"><span>Defensive midfielder</span></label>
+                <label class="pos"><input type="checkbox" name="position" value="Central midfielder"><span>Central midfielder</span></label>
+                <label class="pos"><input type="checkbox" name="position" value="Attacking midfielder"><span>Attacking midfielder</span></label>
+                <label class="pos"><input type="checkbox" name="position" value="Winger"><span>Winger</span></label>
+                <label class="pos"><input type="checkbox" name="position" value="Forward / striker"><span>Forward / striker</span></label>
+                <label class="pos"><input type="checkbox" name="position" value="Other"><span>Other</span></label>
               </div>
+              <p class="error-msg" id="err-position"></p>
+            </div>
+            <div class="grid-2">
               <div class="field" data-field="grad_year">
                 <label for="grad_year">High school graduation year</label>
                 <select class="select" id="grad_year" name="grad_year" aria-describedby="err-grad_year">
@@ -108,18 +108,11 @@
                 </select>
                 <p class="error-msg" id="err-grad_year"></p>
               </div>
-            </div>
-            <div class="grid-2">
               <div class="field" data-field="jersey">
                 <label for="jersey">Jersey number</label>
                 <input class="input" id="jersey" name="jersey" type="text" maxlength="3" inputmode="numeric" autocomplete="off" aria-describedby="hint-jersey err-jersey">
                 <p class="hint" id="hint-jersey">The number worn in the footage.</p>
                 <p class="error-msg" id="err-jersey"></p>
-              </div>
-              <div class="field" data-field="kit_color">
-                <label for="kit_color">Kit color</label>
-                <input class="input" id="kit_color" name="kit_color" type="text" maxlength="60" autocomplete="off" placeholder="White with blue trim" aria-describedby="err-kit_color">
-                <p class="error-msg" id="err-kit_color"></p>
               </div>
             </div>
             <div class="field" data-field="club">
@@ -137,25 +130,21 @@
             </header>
             <div class="field" data-field="veo_link">
               <label for="veo_link">Footage link <span class="opt">(set sharing to &ldquo;anyone with the link&rdquo;)</span></label>
-              <input class="input" id="veo_link" name="veo_link" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://app.veo.co/matches/..." aria-describedby="hint-veo err-veo_link">
+              <input class="input" id="veo_link" name="veo_link" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="490" autocomplete="off" placeholder="app.veo.co/matches/..." aria-describedby="hint-veo err-veo_link">
               <p class="hint" id="hint-veo">Veo, Hudl, Google Drive and Dropbox links all work. We cannot open private links. More than one game? Put them in one shared folder.</p>
               <p class="error-msg" id="err-veo_link"></p>
             </div>
             <div class="field upload-alt" data-field="footage_upload">
-              <p class="upload-alt-title"><strong>Have the video file instead?</strong> Upload it here, up to 9 GB. Bigger than that? Paste a link above.</p>
-              <input type="file" id="footage_file" accept="video/*,.mp4,.mov,.m4v,.avi,.mkv,.mts" hidden>
-              <button type="button" class="btn btn-dark" id="footage-pick">Choose video file</button>
+              <p class="upload-alt-title"><strong>Have the video files instead?</strong> Upload them here. You can add more than one, up to 9 GB in total. More than that? Paste a link above.</p>
+              <input type="file" id="footage_file" accept="video/*,.mp4,.mov,.m4v,.avi,.mkv,.mts" multiple hidden>
+              <ul class="upload-list" id="footage-list" role="list"></ul>
+              <p class="hint upload-note" id="footage-msg" aria-live="polite" hidden></p>
+              <button type="button" class="btn btn-dark" id="footage-pick">Choose video files</button>
               <label class="check" id="footage-consent-wrap" hidden>
                 <input type="checkbox" id="footage_consent">
                 <span>Before you upload: I am the parent or legal guardian of this player, or the player is 18 or older, and I agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
               </label>
-              <div class="upload-status" id="footage-status" hidden>
-                <p class="upload-name" id="footage-name"></p>
-                <div class="upload-bar" aria-hidden="true"><span id="footage-bar"></span></div>
-                <p class="hint" id="footage-msg" aria-live="polite"></p>
-                <button type="button" class="file-remove" id="footage-cancel" style="justify-self:start;padding:0">Remove</button>
-              </div>
-              <p class="hint" id="footage-hint">The upload starts right away, so you can keep filling in the form. Keep this page open until it says done.</p>
+              <p class="hint" id="footage-hint">Uploads start right away, so you can keep filling in the form. Keep this page open until they say done.</p>
             </div>
             <p class="error-msg" id="err-footage"></p>
             <div class="field" data-field="game_details">
@@ -306,11 +295,11 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js"></script>
+  <script src="assets/js/config.js?v=1211b"></script>
   <script src="assets/js/vendor/tus.min.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/footage-upload.js"></script>
-  <script src="assets/js/intake.js"></script>
+  <script src="assets/js/main.js?v=1211b"></script>
+  <script src="assets/js/footage-upload.js?v=1211b"></script>
+  <script src="assets/js/intake.js?v=1211b"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943ac2a8a9004751afaca807c9632193"}'></script>
 </body>
 </html>

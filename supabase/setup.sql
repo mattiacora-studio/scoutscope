@@ -28,11 +28,11 @@ create table if not exists public.submissions (
   -- Player
   player_first text not null check (char_length(player_first) between 1 and 60),
   player_last text not null check (char_length(player_last) between 1 and 60),
-  position text not null check (char_length(position) between 1 and 40),
+  position text not null check (char_length(position) between 1 and 200),  -- one or more, comma separated
   grad_year int check (grad_year between 2020 and 2040),
   club text not null check (char_length(club) between 1 and 100),
   jersey text not null check (char_length(jersey) between 1 and 4),
-  kit_color text not null check (char_length(kit_color) between 1 and 60),
+  kit_color text check (char_length(kit_color) between 1 and 60),  -- no longer asked on the form
 
   -- Recruiting details (optional)
   gpa numeric(3, 2) check (gpa between 0 and 5),
@@ -43,7 +43,7 @@ create table if not exists public.submissions (
 
   -- Footage
   veo_link text check (char_length(veo_link) <= 500 and veo_link ~* '^https://'),
-  game_details text check (char_length(game_details) <= 2000),
+  game_details text check (char_length(game_details) <= 6000),  -- also lists uploaded files
 
   -- Parent or guardian
   parent_name text not null check (char_length(parent_name) between 1 and 100),

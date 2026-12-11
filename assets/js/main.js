@@ -254,6 +254,14 @@
 
   renderSamples();
 
+  // Someone who started an order and left sees "Finish order" when they come back.
+  try {
+    var draft = JSON.parse(window.localStorage.getItem("scoutscope_draft") || "null");
+    if (draft && Date.now() - draft.at < 7 * 24 * 3600 * 1000) {
+      qsa(".header-cta .btn[href='start.html']").forEach(function (b) { b.textContent = "Finish order"; });
+    }
+  } catch (e) {}
+
   // Hero reel: still poster for reduced motion, and paused while off screen.
   var reel = document.querySelector(".hero-reel");
   if (reel) {
