@@ -35,14 +35,14 @@ window.SCOUTSCOPE = {
   //   poster:  optional image path like "assets/samples/ethan.jpg" (keep it on this site)
   // Only add a player's name and video with their family's OK.
   samples: [
-    { title: "Kylie Nadaner", short: "Center back / Left back", meta: "Orlando Pride", type: "mp4", id: "assets/samples/kylie-nadaner.mp4", poster: "assets/samples/kylie-nadaner.jpg", full: "tapes.html#kylie-nadaner" },
+    { title: "Kylie Nadaner", short: "Center back / Left back", meta: "Orlando Pride", type: "mp4", id: "assets/samples/kylie-nadaner.mp4", poster: "assets/samples/kylie-nadaner.jpg", full: "tapes#kylie-nadaner" },
     { title: "Erika Zschuppe", short: "Forward / Midfielder", meta: "Florida Gulf Coast University", type: "mp4", id: "assets/samples/erika-zschuppe.mp4", poster: "assets/samples/erika-zschuppe.jpg", full: "" },
-    { title: "Glenn Gallacher", short: "Central / Defensive mid", meta: "", type: "mp4", id: "assets/samples/glenn-gallacher.mp4", poster: "assets/samples/glenn-gallacher.jpg", full: "tapes.html#glenn-gallacher" },
-    { title: "Domenic Bellissimo", short: "English and Italian cuts", meta: "", type: "mp4", id: "assets/samples/domenic-bellissimo.mp4", poster: "assets/samples/domenic-bellissimo.jpg", full: "tapes.html#domenic-bellissimo" },
-    { title: "August Arias", short: "Striker / Winger / CAM", meta: "", type: "mp4", id: "assets/samples/august-arias.mp4", poster: "assets/samples/august-arias.jpg", full: "tapes.html#august-arias" },
-    { title: "Sacha Serog", short: "Right back", meta: "", type: "mp4", id: "assets/samples/sacha-serog.mp4", poster: "assets/samples/sacha-serog.jpg", full: "tapes.html#sacha-serog" },
-    { title: "Ethan Patel", short: "Right back / Left back", meta: "Class of 2026", type: "mp4", id: "assets/samples/ethan-patel.mp4", poster: "assets/samples/ethan-patel.jpg", full: "tapes.html#ethan-patel" },
-    { title: "Bailey Stringer", short: "Striker", meta: "", type: "mp4", id: "assets/samples/bailey-stringer.mp4", poster: "assets/samples/bailey-stringer.jpg", full: "tapes.html#bailey-stringer" },
-    { title: "Filip Kiritsis", short: "Midfielder / Winger", meta: "", type: "mp4", id: "assets/samples/filip-kiritsis.mp4", poster: "assets/samples/filip-kiritsis.jpg", full: "tapes.html#filip-kiritsis" },
+    { title: "Glenn Gallacher", short: "Central / Defensive mid", meta: "", type: "mp4", id: "assets/samples/glenn-gallacher.mp4", poster: "assets/samples/glenn-gallacher.jpg", full: "tapes#glenn-gallacher" },
+    { title: "Domenic Bellissimo", short: "English and Italian cuts", meta: "", type: "mp4", id: "assets/samples/domenic-bellissimo.mp4", poster: "assets/samples/domenic-bellissimo.jpg", full: "tapes#domenic-bellissimo" },
+    { title: "August Arias", short: "Striker / Winger / CAM", meta: "", type: "mp4", id: "assets/samples/august-arias.mp4", poster: "assets/samples/august-arias.jpg", full: "tapes#august-arias" },
+    { title: "Sacha Serog", short: "Right back", meta: "", type: "mp4", id: "assets/samples/sacha-serog.mp4", poster: "assets/samples/sacha-serog.jpg", full: "tapes#sacha-serog" },
+    { title: "Ethan Patel", short: "Right back / Left back", meta: "Class of 2026", type: "mp4", id: "assets/samples/ethan-patel.mp4", poster: "assets/samples/ethan-patel.jpg", full: "tapes#ethan-patel" },
+    { title: "Bailey Stringer", short: "Striker", meta: "", type: "mp4", id: "assets/samples/bailey-stringer.mp4", poster: "assets/samples/bailey-stringer.jpg", full: "tapes#bailey-stringer" },
+    { title: "Filip Kiritsis", short: "Midfielder / Winger", meta: "", type: "mp4", id: "assets/samples/filip-kiritsis.mp4", poster: "assets/samples/filip-kiritsis.jpg", full: "tapes#filip-kiritsis" },
   ],
 };

@@ -1,6 +1,6 @@
 /*
   Order form logic.
-  Flow: validate -> save the order row -> upload cover photo and footage (resumable) -> record each file -> go to pay.html.
+  Flow: validate -> save the order row -> upload cover photo and footage (resumable) -> record each file -> go to pay.
   The row is saved first so the upload rules can check it exists. If anything fails after the row is saved,
   the form locks and "Try again" continues from where it stopped (no duplicate rows, no re-uploading finished files).
 */
@@ -701,9 +701,9 @@
     window.location.href = checkoutUrl();
   }
 
-  // Straight to Stripe. pay.html stays as the fallback and for links sent in reminders.
+  // Straight to Stripe. pay stays as the fallback and for links sent in reminders.
   function checkoutUrl() {
-    var fallback = "pay.html?ref=" + encodeURIComponent(state.id);
+    var fallback = "pay?ref=" + encodeURIComponent(state.id);
     if (!S.stripeReady) return fallback;
     try {
       var u = new URL(C.stripePaymentLink);
@@ -818,7 +818,7 @@
 
     // Honeypot: bots fill hidden fields. Pretend it worked so they move on.
     if (val("company_website")) {
-      window.location.href = "thanks.html";
+      window.location.href = "thanks";
       return;
     }
 
@@ -840,7 +840,7 @@
 
   // Back button from checkout: show the pay page, so the order is not sent twice.
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted && state.rowSaved) window.location.replace("pay.html?ref=" + encodeURIComponent(state.id));
+    if (e.persisted && state.rowSaved) window.location.replace("pay?ref=" + encodeURIComponent(state.id));
   });
 
   // ---------- saved draft ----------

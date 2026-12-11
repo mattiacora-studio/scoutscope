@@ -2,7 +2,7 @@
   Payment step. Builds the Stripe Payment Link URL with the order id (client_reference_id),
   so every payment in the Stripe Dashboard can be matched to its order in Supabase.
   The order id is also the link you can DM to someone who did not finish paying:
-    https://YOUR-SITE/pay.html?ref=THE-ORDER-ID
+    https://YOUR-SITE/pay?ref=THE-ORDER-ID
 */
 (function () {
   "use strict";

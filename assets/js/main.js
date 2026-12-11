@@ -4,6 +4,12 @@
 
   var C = window.SCOUTSCOPE || {};
 
+  // Old links that end in .html still work. Show the clean address in the bar.
+  if (/\.html$/.test(location.pathname) && window.history && history.replaceState) {
+    var clean = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+    history.replaceState(null, "", clean + location.search + location.hash);
+  }
+
   function qsa(sel, root) {
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   }
@@ -113,7 +119,7 @@
         row.className = "row";
         var order = document.createElement("a");
         order.className = "btn";
-        order.href = "start.html";
+        order.href = "start";
         order.textContent = "Order your tape \u00b7 $99";
         var again = document.createElement("button");
         again.type = "button";
@@ -184,7 +190,7 @@
       // Always one meta line: position, plus club or note when there is one.
       capMeta.textContent = [s.short, s.meta].filter(Boolean).join(" \u00b7 ");
       capMeta.hidden = !capMeta.textContent;
-      var fullLocal = /^tapes\.html#[a-z0-9-]+$/.test(s.full || "");
+      var fullLocal = /^tapes#[a-z0-9-]+$/.test(s.full || "");
       var full = fullLocal || /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(s.full || "") ? s.full : "";
       capFull.style.visibility = full ? "" : "hidden";
       capFull.setAttribute("aria-hidden", full ? "false" : "true");
@@ -258,7 +264,7 @@
   try {
     var draft = JSON.parse(window.localStorage.getItem("scoutscope_draft") || "null");
     if (draft && Date.now() - draft.at < 7 * 24 * 3600 * 1000) {
-      qsa(".header-cta .btn[href='start.html']").forEach(function (b) { b.textContent = "Finish order"; });
+      qsa(".header-cta .btn[href='start']").forEach(function (b) { b.textContent = "Finish order"; });
     }
   } catch (e) {}
 
@@ -368,7 +374,7 @@
       var end = document.createElement("div");
       end.className = "tape-end";
       v.controls = false;
-      end.innerHTML = '<p>Want one like this?</p><div class="tape-end-row"><a class="btn" href="start.html">Order your tape &middot; $99</a><button type="button" class="btn btn-ghost">Watch again</button></div>';
+      end.innerHTML = '<p>Want one like this?</p><div class="tape-end-row"><a class="btn" href="start">Order your tape &middot; $99</a><button type="button" class="btn btn-ghost">Watch again</button></div>';
       end.querySelector("button").addEventListener("click", function () {
         end.remove();
         v.currentTime = 0;
