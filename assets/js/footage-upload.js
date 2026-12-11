@@ -3,7 +3,7 @@
   var API = "https://scoutscope-order-alert.mattiacora.workers.dev/upload";
   var PART = 50 * 1024 * 1024;
   var PARALLEL = 3;
-  var TOTAL_GB = 9;     // all of one order's videos together
+  var TOTAL_GB = 50;    // all of one order's videos together
   var MAX_FILES = 10;
   var el = function (id) { return document.getElementById(id); };
   var input = el("footage_file"), pick = el("footage-pick");
