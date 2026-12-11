@@ -9,7 +9,7 @@ window.SCOUTSCOPE = {
   instagramUrl: "https://www.instagram.com/scoutscopefc/",
 
   // Optional. Leave empty to hide email and use Instagram DMs only.
-  contactEmail: "",
+  contactEmail: "mattia@rosevillesoccer.com",
 
   // Supabase: Project Settings > API. Use the project URL and the publishable key
   // (starts with sb_publishable_) or the legacy anon key.
