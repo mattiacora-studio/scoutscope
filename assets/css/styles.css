@@ -776,7 +776,6 @@ h3 {
   border-radius: var(--r-lg);
   overflow: hidden;
   box-shadow: var(--shadow);
-  scroll-margin-top: 96px;
 }
 .reel-stage video {
   position: absolute;
@@ -1710,7 +1709,12 @@ h3 {
 }
 .intro-cam {
   position: relative;
-  width: min(62vw, 240px);
+  width: min(48vw, 180px);
+}
+@media (min-width: 900px) {
+  .intro-cam {
+    width: 300px;
+  }
 }
 .intro-logo {
   display: block;
@@ -1948,7 +1952,7 @@ h3 {
 .tapes-section { padding-block: var(--s6) var(--s9); margin-top: -2vw; }
 .tapes { display: grid; gap: var(--s6); grid-template-columns: 1fr; }
 @media (min-width: 820px) { .tapes { grid-template-columns: 1fr 1fr; } }
-.tape { background: var(--ink); color: var(--white); border-radius: 14px; overflow: hidden; scroll-margin-top: 96px; }
+.tape { background: var(--ink); color: var(--white); border-radius: 14px; overflow: hidden; }
 .tape video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .tape-body { padding: var(--s4) var(--s5) var(--s5); }
 .tape-body h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 4px; }
@@ -2331,3 +2335,76 @@ body:has(.panel-center) .page-head .container {
 .upload-bar span{display:block;height:100%;width:0;background:#e2b13c;transition:width .3s}
 .upload-status.is-done .upload-bar span{background:#2f8f4e}
 .upload-status.is-error .hint{color:#b3261e}
+
+/* Review 4 */
+@media (max-width: 899px) {
+  .hero {
+    padding-top: calc(var(--s7) - 16px);
+  }
+  .reel-caption {
+    min-height: 84px;
+  }
+}
+.reel-caption {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: var(--s2);
+}
+.reel-caption .reel-full {
+  justify-self: start;
+  margin-left: 0;
+}
+@media (min-width: 1200px) {
+  .hero .container {
+    max-width: 1320px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .hero h1 {
+    font-size: clamp(4.5rem, 5.6vw, 6rem);
+  }
+}
+.tape-skip button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tape-skip button:disabled:hover {
+  background: none;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.tape-end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s4);
+  padding: var(--s5);
+  background: rgba(10, 10, 10, 0.82);
+  color: var(--white);
+  text-align: center;
+}
+.tape-end p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1;
+}
+.tape-end-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s3);
+}
+.legal .container {
+  max-width: calc(62ch + 40px);
+}
+.legal p,
+.legal li {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}

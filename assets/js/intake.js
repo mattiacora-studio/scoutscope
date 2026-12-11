@@ -797,10 +797,16 @@
     if (e.persisted && state.rowSaved) window.location.reload();
   });
   (function () {
-    var j = document.getElementById("jersey");
-    if (j) j.addEventListener("input", function () {
-      var d = j.value.replace(/\D+/g, "").slice(0, 3);
-      if (d !== j.value) j.value = d;
-    });
+    function only(id, re, max) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.removeAttribute("maxlength");
+      el.addEventListener("input", function () {
+        var d = el.value.replace(re, "").slice(0, max);
+        if (d !== el.value) el.value = d;
+      });
+    }
+    only("jersey", /\D+/g, 3);
+    only("gpa", /[^0-9.]+/g, 4);
   })();
 })();

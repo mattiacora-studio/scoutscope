@@ -181,11 +181,14 @@
         b.setAttribute("aria-pressed", j === i ? "true" : "false");
       });
       capName.textContent = s.title || "Highlight video";
-      capMeta.textContent = s.meta || "";
-      capMeta.hidden = !s.meta;
+      // Always one meta line: position, plus club or note when there is one.
+      capMeta.textContent = [s.short, s.meta].filter(Boolean).join(" \u00b7 ");
+      capMeta.hidden = !capMeta.textContent;
       var fullLocal = /^tapes\.html#[a-z0-9-]+$/.test(s.full || "");
       var full = fullLocal || /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(s.full || "") ? s.full : "";
-      capFull.hidden = !full;
+      capFull.style.visibility = full ? "" : "hidden";
+      capFull.setAttribute("aria-hidden", full ? "false" : "true");
+      capFull.tabIndex = full ? 0 : -1;
       if (full) {
         capFull.href = full;
         if (fullLocal) { capFull.removeAttribute("target"); capFull.removeAttribute("rel"); }
@@ -262,6 +265,7 @@
       new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) {
+            if (reel.hasAttribute("data-hold")) return; // the intro starts it when the lens opens
             var pr = reel.play();
             if (pr && pr.catch) pr.catch(function () {});
           } else {
@@ -333,8 +337,8 @@
       sb.type = "button";
       sb.textContent = d[1];
       sb.setAttribute("aria-label", d[2]);
+      sb.disabled = true; // until this tape has started
       sb.addEventListener("click", function () {
-        start();
         var to = (v.currentTime || 0) + d[0];
         if (isFinite(v.duration)) to = Math.min(to, v.duration - 0.1);
         v.currentTime = Math.max(0, to);
@@ -343,6 +347,28 @@
     });
     body.classList.add("has-skip");
     body.appendChild(row);
+    v.addEventListener("play", function () {
+      qsa("button", row).forEach(function (x) { x.disabled = false; });
+      var e = wrap.querySelector(".tape-end");
+      if (e) e.remove();
+      v.controls = true;
+    });
+
+    // End of a tape: offer the next step instead of a frozen last frame.
+    v.addEventListener("ended", function () {
+      if (wrap.querySelector(".tape-end")) return;
+      var end = document.createElement("div");
+      end.className = "tape-end";
+      v.controls = false;
+      end.innerHTML = '<p>Want one like this?</p><div class="tape-end-row"><a class="btn" href="start.html">Order your tape &middot; $99</a><button type="button" class="btn btn-ghost">Watch again</button></div>';
+      end.querySelector("button").addEventListener("click", function () {
+        end.remove();
+        v.currentTime = 0;
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      });
+      wrap.appendChild(end);
+    });
   });
 
   // Phone keyboard: track the visible height (--vv-h, .kb-open) and keep the focused field

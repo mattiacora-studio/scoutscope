@@ -30,6 +30,20 @@
   document.body.appendChild(overlay);
   document.documentElement.classList.add("intro-on");
 
+  // Hold the hero reel on its first frame until the lens opens, so the reveal lands on the cover.
+  var reel = document.querySelector(".hero-reel");
+  function releaseReel() {
+    if (!reel || !reel.hasAttribute("data-hold")) return;
+    reel.removeAttribute("data-hold");
+    var pr = reel.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  }
+  if (reel) {
+    reel.setAttribute("data-hold", "");
+    reel.pause();
+    try { reel.currentTime = 0; } catch (e) {}
+  }
+
   var black = overlay.querySelector(".intro-black");
   var lens = overlay.querySelector(".intro-lens");
   var cam = overlay.querySelector(".intro-cam");
@@ -39,11 +53,7 @@
 
   function remove() {
     document.documentElement.classList.remove("intro-on");
-    // Start the hero reel from its first frame as the lens opens.
-    var reel = document.querySelector(".hero-reel");
-    if (reel) {
-      try { reel.currentTime = 0; } catch (e) {}
-    }
+    releaseReel();
     if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
     document.removeEventListener("keydown", onKey);
     window.removeEventListener("wheel", skip);
@@ -124,5 +134,6 @@
     { duration: REVEAL * 0.55, delay: start + REVEAL * 0.12, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }
   ));
 
+  setTimeout(releaseReel, start);
   timer = setTimeout(function () { finish(true); }, start + REVEAL + 30);
 })();
