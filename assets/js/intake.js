@@ -698,6 +698,7 @@
     progressTitle.textContent = "Saved. Taking you to secure checkout";
     progressText.textContent = "Your details and footage are saved.";
     window.removeEventListener("beforeunload", warnLeave);
+    if (window.ssTrack) window.ssTrack("order_submit");
     window.location.href = checkoutUrl();
   }
 

@@ -1,4 +1,4 @@
-/* Coach directory: loads assets/data/coaches.json and filters it in the page. No tracking, no storage. */
+/* Coach directory: loads assets/data/coaches.json and filters it in the page. Counts of filters and clicks go to our own visit count (track.js). What you type is never sent. */
 (function () {
   "use strict";
   var grid = document.getElementById("dir-grid");
@@ -8,6 +8,8 @@
   var chips = Array.prototype.slice.call(document.querySelectorAll(".dir-chip"));
   var programs = [];
   var level = "";
+  var searchTimer = null;
+  function track(ev, detail) { if (window.ssTrack) window.ssTrack(ev, detail); }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -35,7 +37,7 @@
     }
   }
 
-  function person(role, p) {
+  function person(role, p, school) {
     var box = el("div", "dir-person");
     box.appendChild(el("span", "dir-role", role));
     box.appendChild(el("span", "dir-name", p.name || "Name not listed"));
@@ -47,7 +49,8 @@
       var b = el("button", "dir-copy", "Copy");
       b.type = "button";
       b.setAttribute("aria-label", "Copy " + role.toLowerCase() + " email for " + (p.name || "this coach"));
-      b.addEventListener("click", function () { copyText(p.email, b); });
+      b.addEventListener("click", function () { copyText(p.email, b); track("dir_copy", school); });
+      a.addEventListener("click", function () { track("dir_email", school); });
       row.appendChild(b);
       box.appendChild(row);
       if (p.shared) box.appendChild(el("span", "dir-tag", "Shared team inbox"));
@@ -64,11 +67,12 @@
     top.appendChild(el("h2", "dir-school", p.school));
     top.appendChild(el("span", "dir-level", p.level));
     c.appendChild(top);
-    if (p.head) c.appendChild(person("Head coach", p.head));
-    if (p.asst) c.appendChild(person("Assistant", p.asst));
+    if (p.head) c.appendChild(person("Head coach", p.head, p.school));
+    if (p.asst) c.appendChild(person("Assistant", p.asst, p.school));
     if (p.note) c.appendChild(el("p", "dir-note", p.note));
     var s = el("a", "dir-source", "School staff page");
     s.href = p.source; s.target = "_blank"; s.rel = "noopener";
+    s.addEventListener("click", function () { track("dir_staff", p.school); });
     c.appendChild(s);
     return c;
   }
@@ -105,9 +109,15 @@
       level = chip.getAttribute("data-level");
       chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
       render();
+      track("dir_filter", level || "All");
     });
   });
-  qEl.addEventListener("input", render);
+  qEl.addEventListener("input", function () {
+    render();
+    clearTimeout(searchTimer);
+    // Count that a search happened and how many programs matched. The words typed are not sent.
+    searchTimer = setTimeout(function () { if (qEl.value.trim()) track("dir_search", grid.children.length + " results"); }, 1500);
+  });
 
   function setLevel(v) {
     chips.forEach(function (c) {
