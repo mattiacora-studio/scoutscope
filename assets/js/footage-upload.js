@@ -3,7 +3,7 @@
   var API = "https://scoutscope-order-alert.mattiacora.workers.dev/upload";
   var PART = 50 * 1024 * 1024;
   var PARALLEL = 3;
-  var MAX_GB = 40;
+  var MAX_GB = 9;
   var el = function (id) { return document.getElementById(id); };
   var input = el("footage_file"), pick = el("footage-pick");
   if (!input || !pick) return;
@@ -70,6 +70,7 @@
       return;
     }
     if (file.size > MAX_GB * 1e9) { setState("error", "That file is over " + MAX_GB + " GB. Please paste a link instead."); return; }
+    release(); // a retry gives back the space the failed try had reserved
     var j = job = { file: file, sent: 0, live: {}, xhrs: [], parts: [], cancelled: false };
     nameEl.textContent = file.name;
     bar.style.width = "0%";
@@ -96,23 +97,27 @@
       })
       .then(function () {
         if (j.cancelled || job !== j) return;
+        j.finished = true;
         window.ssFootage.key = j.key;
         bar.style.width = "100%";
         setState("done", "Done. Your video is uploaded.");
       })
-      .catch(function () {
+      .catch(function (err) {
         if (j.cancelled || job !== j) return;
-        setState("error", "The upload stopped. Check your connection and tap Try again.");
+        var m = (err && err.message) || "";
+        setState("error", /link instead/.test(m) ? m : "The upload stopped. Check your connection and tap Try again.");
       });
   }
-  function cancel() {
-    if (job) {
-      job.cancelled = true;
-      job.xhrs.forEach(function (x) { try { x.abort(); } catch (e) {} });
-      if (job.key && window.ssFootage.state !== "done") {
-        call("/abort?key=" + encodeURIComponent(job.key) + "&uploadId=" + encodeURIComponent(job.uploadId), { method: "POST" }).catch(function () {});
-      }
+  function release() {
+    if (!job) return;
+    job.cancelled = true;
+    job.xhrs.forEach(function (x) { try { x.abort(); } catch (e) {} });
+    if (job.key && !job.finished) {
+      fetch(API + "/abort?key=" + encodeURIComponent(job.key) + "&uploadId=" + encodeURIComponent(job.uploadId), { method: "POST", keepalive: true }).catch(function () {});
     }
+  }
+  function cancel() {
+    release();
     job = null; window.ssFootage = { state: "none" }; input.value = "";
     setState("none", "");
   }
@@ -132,6 +137,7 @@
   });
   input.addEventListener("change", function () { if (input.files && input.files[0]) start(input.files[0]); });
   cancelBtn.addEventListener("click", cancel);
+  window.addEventListener("pagehide", function () { if (window.ssFootage.state === "uploading") release(); });
   window.addEventListener("beforeunload", function (e) {
     if (window.ssFootage.state === "uploading") { e.preventDefault(); e.returnValue = ""; }
   });
