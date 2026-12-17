@@ -2530,3 +2530,23 @@ body:has(.panel-center) .page-head .container {
 @media (min-width: 820px) and (max-width: 979px) { .nav { display: none; } }
 @media (max-width: 1099px) { .nav .nav-xwide { display: none; } }
 @media (min-width: 980px) { .menu-btn, .menu-panel { display: none !important; } }
+
+/* January launch offer strip (hidden by main.js after data-promo-until) */
+.promo-strip {
+  background: var(--volt);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  padding: var(--s2) 0;
+  text-align: center;
+}
+.promo-strip a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  margin-left: var(--s2);
+}
+.promo-strip[hidden],
+.promo-note[hidden] {
+  display: none;
+}

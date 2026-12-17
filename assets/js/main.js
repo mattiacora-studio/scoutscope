@@ -25,6 +25,12 @@
   };
 
 
+  // Time-limited offers: hide anything marked with data-promo-until once that moment has passed.
+  qsa("[data-promo-until]").forEach(function (el) {
+    var until = Date.parse(el.getAttribute("data-promo-until"));
+    if (!isNaN(until) && Date.now() >= until) el.hidden = true;
+  });
+
   // Header menu (phones and tablets)
   (function () {
     var btn = document.querySelector(".menu-btn");
