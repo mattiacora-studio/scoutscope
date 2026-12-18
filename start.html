@@ -151,12 +151,14 @@
               <div class="source-tip" id="tip-trace" hidden><p>Trace games can&rsquo;t be shared by link, so download them and upload the files below.</p><p><strong>Trace, full game:</strong> on a computer, open the game, click the share icon, then <strong>Download</strong>, then <strong>Full Game</strong>. This is available for 90 days after the game, on club or team Trace plans.</p><p><strong>Trace, clips:</strong> open a highlight, click the share icon, then <strong>Download</strong>, then <strong>This Highlight</strong>. This needs a PlayerFocus Pro plan. Download every highlight of your player and upload them all.</p><p>No Download option? It depends on your club&rsquo;s Trace plan, so ask your team manager to download the game for you.</p></div>
               <div class="source-tip" id="tip-hudl" hidden><p><strong>Hudl:</strong> copy the link to the game or the player&rsquo;s video and paste it below. If the link is private, download the video from Hudl and upload it, or ask your team manager to share it.</p></div>
               <div class="source-tip" id="tip-phone" hidden><p><strong>Phone or camera:</strong> tap <strong>Choose video files</strong> below and pick the videos. You can keep filling in the form while they upload.</p></div>
-              <div class="source-tip" id="tip-drive" hidden><p><strong>Google Drive or Dropbox:</strong> set sharing to &ldquo;anyone with the link,&rdquo; copy the link and paste it below. More than one game? Put them in one folder and share the folder.</p></div>
+              <div class="source-tip" id="tip-drive" hidden><p><strong>Google Drive or Dropbox:</strong> set sharing to &ldquo;anyone with the link,&rdquo; copy the link and paste it below. More than one game? Tap &ldquo;Add another game link&rdquo; for each one.</p></div>
             </div>
             <div class="field" data-field="veo_link">
-              <label for="veo_link">Game link</label>
+              <label for="veo_link" id="veo_link-label">Game link</label>
               <input class="input" id="veo_link" name="veo_link" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="490" autocomplete="off" placeholder="Paste your game link" aria-describedby="hint-veo err-veo_link">
-              <p class="hint" id="hint-veo">The link has to be set so anyone with it can watch, or we can&rsquo;t open it. More than one game? Put them in one shared folder.</p>
+              <div id="extra-links"></div>
+              <button type="button" class="link-add" id="link-add">+ Add another game link</button>
+              <p class="hint" id="hint-veo">More than one game? Add a link for each one. Links have to be set so anyone with them can watch, or we can&rsquo;t open them.</p>
               <p class="error-msg" id="err-veo_link"></p>
             </div>
             <div class="field upload-alt" data-field="footage_upload">
@@ -324,7 +326,7 @@
   <script src="assets/js/main.js?v=1211g"></script>
   <script src="assets/js/footage-upload.js?v=1211c"></script>
   <script src="assets/js/footage-source.js?v=1218a"></script>
-  <script src="assets/js/intake.js?v=1211f"></script>
+  <script src="assets/js/intake.js?v=1218a"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943ac2a8a9004751afaca807c9632193"}'></script>
 </body>
 </html>
