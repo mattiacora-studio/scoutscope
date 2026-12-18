@@ -2550,3 +2550,21 @@ body:has(.panel-center) .page-head .container {
 .promo-note[hidden] {
   display: none;
 }
+
+/* Order form: where is your game? */
+.source-tip { margin-top: var(--s3); padding: var(--s3) var(--s4); border-left: 3px solid var(--volt); background: var(--white); border-radius: var(--r-sm); font-size: 0.9375rem; }
+.source-tip p { margin: 0; }
+.source-tip p + p { margin-top: var(--s2); }
+.game-or-clips { margin: 0; padding: var(--s3) var(--s4); border: 1px solid rgba(0,0,0,.1); border-radius: var(--r-sm); font-size: 0.9375rem; }
+.game-or-clips .label { margin: 0 0 var(--s2); font-weight: 600; }
+.game-or-clips ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s2); }
+.game-or-clips ul li { list-style: disc; }
+/* Order form: one box per game link */
+#extra-links { display: grid; gap: var(--s3); }
+#extra-links:not(:empty) { margin-top: var(--s3); }
+.extra-link label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: 6px; }
+.extra-link-row { display: flex; gap: var(--s2); align-items: center; }
+.extra-link-row .input { flex: 1; min-width: 0; }
+.link-remove { background: none; border: 0; padding: 8px 4px; color: var(--muted); font: inherit; font-size: 0.875rem; text-decoration: underline; cursor: pointer; }
+.link-add { justify-self: start; margin-top: var(--s3); background: none; border: 1.5px dashed #b2aea2; border-radius: var(--r-sm); padding: 10px var(--s4); font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 44px; }
+.link-add:hover { border-color: var(--ink); }

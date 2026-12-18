@@ -121,6 +121,18 @@
     return e ? base + "." + e : base;
   }
 
+  // All game links go in veo_link, one per line (the column holds 500 characters).
+  // Any that do not fit are listed at the top of game_details, so none is lost.
+  function linkParts() {
+    var stored = [], overflow = [];
+    allLinks().forEach(function (l) {
+      var next = stored.concat([l]).join("\n");
+      if (next.length <= 500) stored.push(l);
+      else overflow.push(l);
+    });
+    return { stored: stored.join("\n"), overflow: overflow };
+  }
+
   function val(id) {
     var el = $(id);
     return el ? String(el.value || "").trim() : "";
@@ -141,15 +153,75 @@
   }
 
   // People paste "www.…" or "veo.co/…" as often as full links, so add https:// for them.
-  function fixLink() {
-    var el = $("veo_link");
+  function fixLinkIn(el) {
     var v = String(el.value || "").trim();
     if (!v) return;
     if (/^http:\/\//i.test(v)) v = "https://" + v.slice(7);
     else if (!/^[a-z][a-z0-9+-]*:\/\//i.test(v) && /^[^\s\/]+\.[a-z]{2,}([\/?#:]|$)/i.test(v)) v = "https://" + v;
     el.value = v;
   }
-  $("veo_link").addEventListener("blur", fixLink);
+  function linkInputs() {
+    return [$("veo_link")].concat(Array.prototype.slice.call(form.querySelectorAll(".extra-link-input")));
+  }
+  function fixLink() { linkInputs().forEach(fixLinkIn); }
+  // Every game link the family entered, one per box, in order.
+  function allLinks() {
+    return linkInputs().map(function (el) { return String(el.value || "").trim(); }).filter(Boolean);
+  }
+  $("veo_link").addEventListener("blur", function () { fixLinkIn($("veo_link")); });
+
+  // "Add another game link": one box per game, so families never need a shared folder.
+  var MAX_LINKS = 10;
+  function renumberLinks() {
+    var rows = form.querySelectorAll(".extra-link");
+    Array.prototype.forEach.call(rows, function (row, i) {
+      row.querySelector("label").textContent = "Game link " + (i + 2);
+    });
+    $("link-add").hidden = rows.length + 1 >= MAX_LINKS;
+    $("veo_link-label").textContent = rows.length ? "Game link 1" : "Game link";
+  }
+  function addLinkRow(value) {
+    var n = form.querySelectorAll(".extra-link").length + 2;
+    var id = "game_link_" + Date.now() + "_" + n;
+    var row = document.createElement("div");
+    row.className = "extra-link";
+    var label = document.createElement("label");
+    label.setAttribute("for", id);
+    var wrap = document.createElement("div");
+    wrap.className = "extra-link-row";
+    var input = document.createElement("input");
+    input.className = "input extra-link-input";
+    input.id = id;
+    input.type = "text";
+    input.inputMode = "url";
+    input.setAttribute("autocapitalize", "off");
+    input.setAttribute("autocomplete", "off");
+    input.spellcheck = false;
+    input.maxLength = 490;
+    input.placeholder = "Paste your next game link";
+    input.value = value || "";
+    input.addEventListener("blur", function () { fixLinkIn(input); });
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "link-remove";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", function () {
+      row.remove();
+      renumberLinks();
+      saveDraft();
+      $("link-add").focus();
+    });
+    wrap.appendChild(input);
+    wrap.appendChild(remove);
+    row.appendChild(label);
+    row.appendChild(wrap);
+    $("extra-links").appendChild(row);
+    renumberLinks();
+    return input;
+  }
+  $("link-add").addEventListener("click", function () {
+    addLinkRow("").focus();
+  });
 
   function supabaseBase() {
     return String(C.supabaseUrl || "").replace(/\/+$/, "");
@@ -399,16 +471,22 @@
     }
 
     fixLink();
-    var veo = val("veo_link");
-    if (veo) {
+    var links = allLinks();
+    var veo = links.length ? links[0] : "";
+    var badAt = -1;
+    links.forEach(function (link, i) {
+      if (badAt >= 0) return;
       var urlOk = false;
       try {
-        var u = new URL(veo);
-        urlOk = u.protocol === "https:" && u.hostname.indexOf(".") > 0 && !/\s/.test(veo);
+        var u = new URL(link);
+        urlOk = u.protocol === "https:" && u.hostname.indexOf(".") > 0 && !/\s/.test(link);
       } catch (e) {
         urlOk = false;
       }
-      if (!urlOk) errors.push(["veo_link", "That does not look like a link. Copy it from your browser and paste it here."]);
+      if (!urlOk) badAt = i;
+    });
+    if (badAt >= 0) {
+      errors.push(["veo_link", (links.length > 1 ? "Link " + (badAt + 1) + " does" : "That does") + " not look like a link. Copy it from your browser and paste it here."]);
     }
 
     var up = window.ssFootage || {};
@@ -640,8 +718,8 @@
       foot: orNull(val("foot")),
       player_instagram: orNull(ig),
       achievements: orNull(val("achievements")),
-      veo_link: orNull(val("veo_link")),
-      game_details: orNull(uploadedKeys().map(function (k) { return "[Uploaded file: " + k + "] "; }).join("") + val("game_details")),
+      veo_link: orNull(linkParts().stored),
+      game_details: orNull(linkParts().overflow.map(function (l) { return "[Game link: " + l + "] "; }).join("") + uploadedKeys().map(function (k) { return "[Uploaded file: " + k + "] "; }).join("") + val("game_details")),
       parent_name: val("parent_name"),
       parent_email: val("parent_email"),
       parent_phone: orNull(val("parent_phone")),
@@ -851,8 +929,9 @@
 
   function saveDraft() {
     if (state.rowSaved) return;
-    var d = { at: Date.now(), fields: {}, positions: positions(), uploads: (window.ssFootage && window.ssFootage.list) ? window.ssFootage.list() : [] };
-    var any = d.positions !== "" || d.uploads.length > 0;
+    var extras = Array.prototype.map.call(form.querySelectorAll(".extra-link-input"), function (el) { return String(el.value || "").trim(); });
+    var d = { at: Date.now(), fields: {}, positions: positions(), uploads: (window.ssFootage && window.ssFootage.list) ? window.ssFootage.list() : [], links: extras };
+    var any = d.positions !== "" || d.uploads.length > 0 || extras.some(Boolean);
     DRAFT_FIELDS.forEach(function (id) {
       var v = val(id);
       if (v) { d.fields[id] = v; any = true; }
@@ -872,6 +951,7 @@
     DRAFT_FIELDS.forEach(function (id) {
       if (d.fields && d.fields[id] && $(id)) $(id).value = d.fields[id];
     });
+    if (Array.isArray(d.links)) d.links.slice(0, MAX_LINKS - 1).forEach(function (l) { addLinkRow(String(l || "")); });
     var picked = String(d.positions || "").split(", ");
     positionBoxes().forEach(function (b) { b.checked = picked.indexOf(b.value) >= 0; });
     if (d.uploads && d.uploads.length && window.ssFootage && window.ssFootage.restore) window.ssFootage.restore(d.uploads);

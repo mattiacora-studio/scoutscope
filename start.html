@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1217a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1218b">
   <link rel="canonical" href="https://scoutscopefc.com/start">
 </head>
 <body>
@@ -132,17 +132,41 @@
           <!-- 2. Footage -->
           <section class="form-card" aria-labelledby="h-footage">
             <header>
-              <h2 id="h-footage">Your footage</h2>
-              <p>Paste a link to your game, or upload the video file. Either one works.</p>
+              <h2 id="h-footage">Your game footage</h2>
+              <p>We can&rsquo;t log into your team&rsquo;s Veo, Trace or Hudl, so send us the game here. Paste a link or upload the video file. Either one works.</p>
             </header>
+            <div class="game-or-clips">
+                <p class="label">Full game or clips? Both work.</p>
+                <ul role="list">
+                  <li><strong>Full game (best):</strong> we watch every minute and pick your player&rsquo;s best moments ourselves. You can also add timestamps of the moments you want included in the game details box below, and we&rsquo;ll make sure they&rsquo;re in.</li>
+                  <li><strong>Clips:</strong> if you only have highlight clips of your player, upload all of them. We choose the best ones and put them in order. The more clips you send, the better the video.</li>
+                </ul>
+              </div>
+            <div class="field" role="group" aria-labelledby="source-label">
+              <span class="label" id="source-label">Where is your game? <span class="opt">(tap one to see how to send it)</span></span>
+              <div class="pos-list" id="source-list">
+                <label class="pos"><input type="radio" name="footage_source" value="veo"><span>Veo</span></label>
+                <label class="pos"><input type="radio" name="footage_source" value="trace"><span>Trace</span></label>
+                <label class="pos"><input type="radio" name="footage_source" value="hudl"><span>Hudl</span></label>
+                <label class="pos"><input type="radio" name="footage_source" value="phone"><span>Phone or camera</span></label>
+                <label class="pos"><input type="radio" name="footage_source" value="drive"><span>Google Drive or Dropbox</span></label>
+              </div>
+              <div class="source-tip" id="tip-veo" hidden><p><strong>Veo, full game:</strong> open the game at app.veo.co, click <strong>Download</strong>, choose <strong>Full recording</strong>, then upload the file below. If the game is already set to Public, you can paste its link instead.</p><p><strong>Veo, clips:</strong> if you have already downloaded highlight clips, upload them all below.</p><p>No Download button? Your team manager or club&rsquo;s Veo admin can download it for you or set it to Public.</p></div>
+              <div class="source-tip" id="tip-trace" hidden><p>Trace games can&rsquo;t be shared by link, so download them and upload the files below.</p><p><strong>Trace, full game:</strong> on a computer, open the game, click the share icon, then <strong>Download</strong>, then <strong>Full Game</strong>. This is available for 90 days after the game, on club or team Trace plans.</p><p><strong>Trace, clips:</strong> open a highlight, click the share icon, then <strong>Download</strong>, then <strong>This Highlight</strong>. This needs a PlayerFocus Pro plan. Download every highlight of your player and upload them all.</p><p>No Download option? It depends on your club&rsquo;s Trace plan, so ask your team manager to download the game for you.</p></div>
+              <div class="source-tip" id="tip-hudl" hidden><p><strong>Hudl:</strong> copy the link to the game or the player&rsquo;s video and paste it below. If the link is private, download the video from Hudl and upload it, or ask your team manager to share it.</p></div>
+              <div class="source-tip" id="tip-phone" hidden><p><strong>Phone or camera:</strong> tap <strong>Choose video files</strong> below and pick the videos. You can keep filling in the form while they upload.</p></div>
+              <div class="source-tip" id="tip-drive" hidden><p><strong>Google Drive or Dropbox:</strong> set sharing to &ldquo;anyone with the link,&rdquo; copy the link and paste it below. More than one game? Tap &ldquo;Add another game link&rdquo; for each one.</p></div>
+            </div>
             <div class="field" data-field="veo_link">
-              <label for="veo_link">Footage link <span class="opt">(set sharing to &ldquo;anyone with the link&rdquo;)</span></label>
-              <input class="input" id="veo_link" name="veo_link" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="490" autocomplete="off" placeholder="app.veo.co/matches/..." aria-describedby="hint-veo err-veo_link">
-              <p class="hint" id="hint-veo">Veo, Hudl, Google Drive and Dropbox links all work. We cannot open private links. More than one game? Put them in one shared folder.</p>
+              <label for="veo_link" id="veo_link-label">Game link</label>
+              <input class="input" id="veo_link" name="veo_link" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="490" autocomplete="off" placeholder="Paste your game link" aria-describedby="hint-veo err-veo_link">
+              <div id="extra-links"></div>
+              <button type="button" class="link-add" id="link-add">+ Add another game link</button>
+              <p class="hint" id="hint-veo">More than one game? Add a link for each one. Links have to be set so anyone with them can watch, or we can&rsquo;t open them.</p>
               <p class="error-msg" id="err-veo_link"></p>
             </div>
             <div class="field upload-alt" data-field="footage_upload">
-              <p class="upload-alt-title"><strong>Have the video files instead?</strong> Upload them here. You can add more than one, up to 50 GB in total. More than that? Paste a link above.</p>
+              <p class="upload-alt-title"><strong>Or upload the video files.</strong> From your phone, your computer, or a game you downloaded from Veo or Trace. You can add more than one, up to 50 GB in total.</p>
               <input type="file" id="footage_file" accept="video/*,.mp4,.mov,.m4v,.avi,.mkv,.mts" multiple hidden>
               <ul class="upload-list" id="footage-list" role="list"></ul>
               <p class="hint upload-note" id="footage-msg" aria-live="polite" hidden></p>
@@ -306,7 +330,8 @@
   <script src="assets/js/vendor/tus.min.js"></script>
   <script src="assets/js/main.js?v=1217a"></script>
   <script src="assets/js/footage-upload.js?v=1211c"></script>
-  <script src="assets/js/intake.js?v=1211f"></script>
+  <script src="assets/js/footage-source.js?v=1218a"></script>
+  <script src="assets/js/intake.js?v=1218a"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943ac2a8a9004751afaca807c9632193"}'></script>
 </body>
 </html>
