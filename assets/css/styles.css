@@ -2552,9 +2552,12 @@ body:has(.panel-center) .page-head .container {
 }
 
 /* Order form: where is your game? */
-.source-tip { margin-top: var(--s3); padding: var(--s3) var(--s4); border-left: 3px solid var(--volt); background: var(--white); border-radius: var(--r-sm); font-size: 0.9375rem; }
-.source-tip p { margin: 0; }
-.source-tip p + p { margin-top: var(--s2); }
+.source-tip { margin-top: var(--s3); padding: var(--s4); border: 1px solid rgba(0,0,0,.1); background: var(--white); border-radius: var(--r-sm); font-size: 0.9375rem; line-height: 1.5; }
+.source-tip .tip-h { margin: 0 0 var(--s2); font-weight: 600; }
+.source-tip ol + .tip-h { margin-top: var(--s4); }
+.source-tip ol { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.source-tip ol li { list-style: decimal; padding-left: 2px; }
+.source-tip .tip-note { margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid rgba(0,0,0,.08); color: var(--muted); font-size: 0.875rem; }
 .game-or-clips { margin: 0; padding: var(--s3) var(--s4); border: 1px solid rgba(0,0,0,.1); border-radius: var(--r-sm); font-size: 0.9375rem; }
 .game-or-clips .label { margin: 0 0 var(--s2); font-weight: 600; }
 .game-or-clips ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s2); }

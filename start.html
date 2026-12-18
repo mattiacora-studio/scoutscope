@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1218b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1218c">
   <link rel="canonical" href="https://scoutscopefc.com/start">
 </head>
 <body>
@@ -151,11 +151,60 @@
                 <label class="pos"><input type="radio" name="footage_source" value="phone"><span>Phone or camera</span></label>
                 <label class="pos"><input type="radio" name="footage_source" value="drive"><span>Google Drive or Dropbox</span></label>
               </div>
-              <div class="source-tip" id="tip-veo" hidden><p><strong>Veo, full game:</strong> open the game at app.veo.co, click <strong>Download</strong>, choose <strong>Full recording</strong>, then upload the file below. If the game is already set to Public, you can paste its link instead.</p><p><strong>Veo, clips:</strong> if you have already downloaded highlight clips, upload them all below.</p><p>No Download button? Your team manager or club&rsquo;s Veo admin can download it for you or set it to Public.</p></div>
-              <div class="source-tip" id="tip-trace" hidden><p>Trace games can&rsquo;t be shared by link, so download them and upload the files below.</p><p><strong>Trace, full game:</strong> on a computer, open the game, click the share icon, then <strong>Download</strong>, then <strong>Full Game</strong>. This is available for 90 days after the game, on club or team Trace plans.</p><p><strong>Trace, clips:</strong> open a highlight, click the share icon, then <strong>Download</strong>, then <strong>This Highlight</strong>. This needs a PlayerFocus Pro plan. Download every highlight of your player and upload them all.</p><p>No Download option? It depends on your club&rsquo;s Trace plan, so ask your team manager to download the game for you.</p></div>
-              <div class="source-tip" id="tip-hudl" hidden><p><strong>Hudl:</strong> copy the link to the game or the player&rsquo;s video and paste it below. If the link is private, download the video from Hudl and upload it, or ask your team manager to share it.</p></div>
-              <div class="source-tip" id="tip-phone" hidden><p><strong>Phone or camera:</strong> tap <strong>Choose video files</strong> below and pick the videos. You can keep filling in the form while they upload.</p></div>
-              <div class="source-tip" id="tip-drive" hidden><p><strong>Google Drive or Dropbox:</strong> set sharing to &ldquo;anyone with the link,&rdquo; copy the link and paste it below. More than one game? Tap &ldquo;Add another game link&rdquo; for each one.</p></div>
+              <div class="source-tip" id="tip-veo" hidden>
+                <p class="tip-h">Full game</p>
+                <ol>
+                  <li>On a computer, open the game at app.veo.co.</li>
+                  <li>Click Download, then choose Full recording.</li>
+                  <li>Upload the file below.</li>
+                </ol>
+                <p class="tip-h">Clips</p>
+                <ol>
+                  <li>On a computer, open the game at app.veo.co.</li>
+                  <li>Click Download, then choose All clips.</li>
+                  <li>Pick Single merged video, then click Download.</li>
+                  <li>Upload the file below.</li>
+                </ol>
+                <p class="tip-note">Don&rsquo;t see a Download button? Ask your team manager to download the game for you.</p>
+              </div>
+              <div class="source-tip" id="tip-trace" hidden>
+                <p class="tip-h">Full game</p>
+                <ol>
+                  <li>On a computer, open any highlight from the game.</li>
+                  <li>Click the share icon, then Download, then Full Game.</li>
+                  <li>Choose the first half. Repeat for the second half.</li>
+                  <li>Upload both files below.</li>
+                </ol>
+                <p class="tip-h">Clips</p>
+                <ol>
+                  <li>Add your player&rsquo;s best plays to a playlist on their Trace iD.</li>
+                  <li>Open the playlist, click the download icon, then Download whole playlist.</li>
+                  <li>Upload the files below.</li>
+                </ol>
+                <p class="tip-note">Full games can be downloaded for 90 days after the game. Don&rsquo;t see a Download option? Ask your team manager to download the game for you.</p>
+              </div>
+              <div class="source-tip" id="tip-hudl" hidden>
+                <ol>
+                  <li>Open the game or your player&rsquo;s video in Hudl.</li>
+                  <li>Copy the link.</li>
+                  <li>Paste it in the Game link box below.</li>
+                </ol>
+                <p class="tip-note">If the link is private, ask your team manager to share it.</p>
+              </div>
+              <div class="source-tip" id="tip-phone" hidden>
+                <ol>
+                  <li>Tap Choose video files below.</li>
+                  <li>Pick the game videos.</li>
+                  <li>Keep this page open until each one says done.</li>
+                </ol>
+              </div>
+              <div class="source-tip" id="tip-drive" hidden>
+                <ol>
+                  <li>Set sharing to &ldquo;Anyone with the link.&rdquo;</li>
+                  <li>Copy the link.</li>
+                  <li>Paste it in the Game link box below. Tap Add another game link for each extra game.</li>
+                </ol>
+              </div>
             </div>
             <div class="field" data-field="veo_link">
               <label for="veo_link" id="veo_link-label">Game link</label>
