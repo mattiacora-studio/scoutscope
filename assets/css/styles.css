@@ -2530,3 +2530,8 @@ body:has(.panel-center) .page-head .container {
 @media (min-width: 820px) and (max-width: 979px) { .nav { display: none; } }
 @media (max-width: 1099px) { .nav .nav-xwide { display: none; } }
 @media (min-width: 980px) { .menu-btn, .menu-panel { display: none !important; } }
+
+/* Order form: where is your game? */
+.source-tip { margin-top: var(--s3); padding: var(--s3) var(--s4); border-left: 3px solid var(--volt); background: var(--white); border-radius: var(--r-sm); font-size: 0.9375rem; }
+.source-tip p { margin: 0; }
+.source-tip p + p { margin-top: var(--s2); }
