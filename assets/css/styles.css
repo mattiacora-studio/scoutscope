@@ -2535,3 +2535,7 @@ body:has(.panel-center) .page-head .container {
 .source-tip { margin-top: var(--s3); padding: var(--s3) var(--s4); border-left: 3px solid var(--volt); background: var(--white); border-radius: var(--r-sm); font-size: 0.9375rem; }
 .source-tip p { margin: 0; }
 .source-tip p + p { margin-top: var(--s2); }
+.game-or-clips { margin: 0; padding: var(--s3) var(--s4); border: 1px solid rgba(0,0,0,.1); border-radius: var(--r-sm); font-size: 0.9375rem; }
+.game-or-clips .label { margin: 0 0 var(--s2); font-weight: 600; }
+.game-or-clips ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s2); }
+.game-or-clips ul li { list-style: disc; }
