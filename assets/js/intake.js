@@ -817,6 +817,7 @@
       chain = chain.then(function () {
         return post("submissions", state.row).then(function () {
           state.rowSaved = true;
+          keepForEdit();
           dropDraft();
           lockable.disabled = true;
         });
@@ -927,8 +928,7 @@
   var DRAFT = "scoutscope_draft";
   var DRAFT_FIELDS = ["player_first", "player_last", "grad_year", "jersey", "club", "veo_link", "game_details", "gpa", "height", "foot", "player_instagram", "achievements", "parent_name", "parent_email", "parent_phone"];
 
-  function saveDraft() {
-    if (state.rowSaved) return;
+  function buildDraft() {
     var extras = Array.prototype.map.call(form.querySelectorAll(".extra-link-input"), function (el) { return String(el.value || "").trim(); });
     var d = { at: Date.now(), fields: {}, positions: positions(), uploads: (window.ssFootage && window.ssFootage.list) ? window.ssFootage.list() : [], links: extras };
     var any = d.positions !== "" || d.uploads.length > 0 || extras.some(Boolean);
@@ -936,17 +936,36 @@
       var v = val(id);
       if (v) { d.fields[id] = v; any = true; }
     });
+    return any ? d : null;
+  }
+  function saveDraft() {
+    if (state.rowSaved) return;
+    var d = buildDraft();
     try {
-      if (any) window.localStorage.setItem(DRAFT, JSON.stringify(d));
+      if (d) window.localStorage.setItem(DRAFT, JSON.stringify(d));
       else window.localStorage.removeItem(DRAFT);
     } catch (e) { /* private browsing: nothing to save */ }
   }
   function dropDraft() {
     try { window.localStorage.removeItem(DRAFT); } catch (e) {}
   }
+  // "Edit details" on the pay page: keep a copy of the sent answers for this tab only,
+  // so start?edit=1 can fill the form again instead of showing it empty.
+  var EDIT = "scoutscope_edit";
+  function keepForEdit() {
+    try {
+      var d = buildDraft();
+      if (d) window.sessionStorage.setItem(EDIT, JSON.stringify(d));
+    } catch (e) { /* storage blocked: the form just opens empty */ }
+  }
   (function restoreDraft() {
     var d = null;
+    var editing = false;
     try { d = JSON.parse(window.localStorage.getItem(DRAFT) || "null"); } catch (e) {}
+    if (!d && /[?&]edit=1(&|$)/.test(window.location.search)) {
+      try { d = JSON.parse(window.sessionStorage.getItem(EDIT) || "null"); } catch (e) {}
+      editing = !!d;
+    }
     if (!d || !d.at || Date.now() - d.at > 7 * 24 * 3600 * 1000) { dropDraft(); return; }
     DRAFT_FIELDS.forEach(function (id) {
       if (d.fields && d.fields[id] && $(id)) $(id).value = d.fields[id];
@@ -956,6 +975,10 @@
     positionBoxes().forEach(function (b) { b.checked = picked.indexOf(b.value) >= 0; });
     if (d.uploads && d.uploads.length && window.ssFootage && window.ssFootage.restore) window.ssFootage.restore(d.uploads);
     if (["gpa", "height", "foot", "player_instagram", "achievements"].some(function (id) { return val(id); })) $("more-details").open = true;
+    if (editing) {
+      $("draft-note").querySelector("span").textContent = "Your answers are filled in. Change what you need, then tap Continue to payment again.";
+      saveDraft();
+    }
     $("draft-note").hidden = false;
   })();
   form.addEventListener("input", saveDraft);
@@ -963,7 +986,8 @@
   document.addEventListener("ss:footage", saveDraft);
   $("draft-clear").addEventListener("click", function () {
     dropDraft();
-    window.location.reload();
+    try { window.sessionStorage.removeItem(EDIT); } catch (e) {}
+    window.location.replace("start");
   });
   // Position dropdown: show what is picked, close on outside tap or Escape.
   (function () {
