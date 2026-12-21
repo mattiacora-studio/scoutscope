@@ -65,6 +65,7 @@
 
   if (saved) {
     document.getElementById("saved-badge").hidden = false;
+    document.getElementById("recap-edit").hidden = false;
     if (saved.player) {
       document.getElementById("recap-player").textContent = saved.player;
       document.getElementById("recap-player-row").hidden = false;
