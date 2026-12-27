@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send a clip or get featured | Scoutscope</title>
+  <meta name="description" content="Share a clip or put a player forward for a feature on @scoutscopefc. Free. A parent or guardian sends it for players under 18.">
+  <meta name="theme-color" content="#070707">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=1218c">
+  <link rel="canonical" href="https://scoutscopefc.com/community">
+  <style>
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+    .two label{position:relative;display:grid;gap:4px;align-content:start;padding:var(--s4);border:1.5px solid #b2aea2;border-radius:var(--r-sm);background:var(--white);cursor:pointer}
+    .two input{position:absolute;opacity:0;width:1px;height:1px}
+    .two strong{font-family:var(--font-display);font-style:italic;font-weight:800;font-size:1.625rem;line-height:1;text-transform:uppercase}
+    .two span{font-size:.9375rem;line-height:1.4;color:var(--muted)}
+    .two label:has(input:checked){background:var(--volt);border-color:var(--ink)}
+    .two label:has(input:checked) span{color:var(--ink)}
+    .two label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+    .perm{display:grid;gap:var(--s2);padding-left:1.2em;font-size:.9375rem}
+    .ask{padding:var(--s4);border-radius:var(--r-sm);background:#fbf1d6;border:1px solid var(--volt);display:grid;gap:var(--s3);justify-items:start}
+    .picked{margin:0;font-weight:600;overflow-wrap:anywhere}
+    .stack-form{max-width:720px;padding-block:var(--s6) var(--s9);display:grid;gap:var(--s5)}
+    .stack-form form{display:grid;gap:var(--s5)}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Scoutscope home">
+        <img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="50" height="28">
+        <span class="brand-name">Scoutscope</span>
+      </a>
+      <div class="header-cta">
+        <a class="btn btn-sm btn-ghost" href="/">Back to site</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <span class="eyebrow">Free</span>
+        <h1>Get on the page</h1>
+        <p class="lede">Send us a clip, or put a player forward for a feature on @scoutscopefc. Any club, any league, boys and girls, ages 13 and up.</p>
+      </div>
+    </div>
+
+    <div class="container stack-form">
+      <form id="community-form" novalidate>
+        <section class="form-card" aria-labelledby="h-what">
+          <h2 id="h-what">What are you sending?</h2>
+          <div class="two" role="radiogroup" aria-labelledby="h-what">
+            <label><input type="radio" name="kind" value="clip" id="kind-clip" checked><strong>A clip</strong><span>Five clips make our reel each week.</span></label>
+            <label><input type="radio" name="kind" value="feature" id="kind-feature"><strong>A player</strong><span>A photo and a short interview.</span></label>
+          </div>
+          <div class="field" data-field="who" role="group" aria-labelledby="who-l">
+            <span class="label" id="who-l">Who is filling this in?</span>
+            <div class="pos-list">
+              <label class="pos"><input type="radio" name="who" value="parent" id="who"><span>Parent or guardian</span></label>
+              <label class="pos"><input type="radio" name="who" value="adult"><span>Player, 18 or older</span></label>
+              <label class="pos"><input type="radio" name="who" value="minor"><span>Player, under 18</span></label>
+            </div>
+            <p class="error-msg" id="err-who"></p>
+          </div>
+          <div class="ask" id="ask" hidden>
+            <p><strong>Nice. You need a parent or guardian for this part.</strong> Send them this message and they can fill it in with you:</p>
+            <p id="ask-text">Can you help me send this to Scoutscope? They feature youth soccer players, and a parent has to fill in the form: scoutscopefc.com/community</p>
+            <button type="button" class="btn btn-sm btn-dark" id="ask-copy">Copy message</button>
+          </div>
+        </section>
+
+        <div id="rest" class="lockable" hidden>
+          <section class="form-card" aria-labelledby="h-player">
+            <h2 id="h-player">The player</h2>
+            <div class="field" data-field="show_name"><label for="show_name">Name to show in the post</label><input class="input" id="show_name" name="show_name" type="text" maxlength="80" autocomplete="off"><p class="hint">First name only is fine.</p><p class="error-msg" id="err-show_name"></p></div>
+            <div class="grid-2">
+              <div class="field" data-field="club"><label for="club">Club or team</label><input class="input" id="club" name="club" type="text" maxlength="100" autocomplete="off"><p class="error-msg" id="err-club"></p></div>
+              <div class="field" data-field="position"><label for="position">Position</label><input class="input" id="position" name="position" type="text" maxlength="60" autocomplete="off"><p class="error-msg" id="err-position"></p></div>
+            </div>
+            <div class="field" data-field="age_group"><label for="age_group">Age group</label>
+              <select class="select" id="age_group" name="age_group"><option value="">Choose one</option><option>U13</option><option>U14</option><option>U15</option><option>U16</option><option>U17</option><option>U18/U19</option><option>College or older</option></select>
+              <p class="error-msg" id="err-age_group"></p></div>
+            <div class="field" data-field="tag"><label for="tag">Instagram to tag <span class="opt">(optional)</span></label><input class="input" id="tag" name="tag" type="text" maxlength="31" autocomplete="off" autocapitalize="off" placeholder="@handle"><p class="hint">Leave this empty if you do not want anyone tagged.</p><p class="error-msg" id="err-tag"></p></div>
+          </section>
+
+          <section class="form-card" id="part-clip" aria-labelledby="h-clip">
+            <header><h2 id="h-clip">The clip</h2><p>One moment, up to 60 seconds. A goal, a save, a tackle, a pass. The best ones show the whole play.</p></header>
+            <div class="field" data-field="clip"><input type="file" id="clip" accept="video/*" hidden><button type="button" class="btn btn-dark" data-pick="clip">Choose a video</button><p class="picked" id="clip-name" hidden></p><p class="error-msg" id="err-clip"></p></div>
+            <div class="field" data-field="clip_link"><label for="clip_link">Or paste a link</label><input class="input" id="clip_link" name="clip_link" type="url" inputmode="url" maxlength="490" autocomplete="off" placeholder="https://"><p class="hint">Veo, Hudl, Google Drive or Dropbox. Anyone with the link must be able to watch it.</p><p class="error-msg" id="err-clip_link"></p></div>
+            <div class="field" data-field="clip_note"><label for="clip_note">What should we look for? <span class="opt">(optional)</span></label><textarea class="textarea" id="clip_note" name="clip_note" maxlength="500" placeholder="Number 7 in white. Wins it at midfield and scores."></textarea><p class="error-msg" id="err-clip_note"></p></div>
+          </section>
+
+          <section class="form-card" id="part-feature" aria-labelledby="h-int" hidden>
+            <header><h2 id="h-int">The interview</h2><p>The player's own words, short and honest. Answer at least three.</p></header>
+            <div class="field" data-field="q_start"><label for="q_start">How long have you been playing, and what's your position?</label><textarea class="textarea" id="q_start" name="q_start" maxlength="400" style="min-height:84px"></textarea><p class="error-msg" id="err-q_start"></p></div><div class="field" data-field="q_memory"><label for="q_memory">What's your favorite soccer memory so far?</label><textarea class="textarea" id="q_memory" name="q_memory" maxlength="400" style="min-height:84px"></textarea><p class="error-msg" id="err-q_memory"></p></div><div class="field" data-field="q_player"><label for="q_player">Which player do you learn the most from?</label><textarea class="textarea" id="q_player" name="q_player" maxlength="400" style="min-height:84px"></textarea><p class="error-msg" id="err-q_player"></p></div><div class="field" data-field="q_now"><label for="q_now">What are you working on right now?</label><textarea class="textarea" id="q_now" name="q_now" maxlength="400" style="min-height:84px"></textarea><p class="error-msg" id="err-q_now"></p></div><div class="field" data-field="q_five"><label for="q_five">Where do you see yourself in 5 years?</label><textarea class="textarea" id="q_five" name="q_five" maxlength="400" style="min-height:84px"></textarea><p class="error-msg" id="err-q_five"></p></div>
+            <p class="error-msg" id="err-interview"></p>
+            <div class="field" data-field="photo"><span class="label">A photo of the player in action</span><input type="file" id="photo" accept="image/*,.heic,.heif" hidden><button type="button" class="btn btn-dark" data-pick="photo">Choose a photo</button><p class="picked" id="photo-name" hidden></p><p class="hint">One you took, or one the photographer said you can share.</p><p class="error-msg" id="err-photo"></p></div>
+          </section>
+
+          <section class="form-card" aria-labelledby="h-perm">
+            <h2 id="h-perm">Your permission</h2>
+            <div class="grid-2">
+              <div class="field" data-field="your_name"><label for="your_name">Your full name</label><input class="input" id="your_name" name="your_name" type="text" maxlength="100" autocomplete="name"><p class="error-msg" id="err-your_name"></p></div>
+              <div class="field" data-field="your_email"><label for="your_email">Your email</label><input class="input" id="your_email" name="your_email" type="email" inputmode="email" maxlength="160" autocomplete="email"><p class="error-msg" id="err-your_email"></p></div>
+            </div>
+            <ul class="perm">
+              <li><strong>You see it first.</strong> We email you the finished post. If you do not reply yes, we do not post it.</li>
+              <li><strong>Where it goes.</strong> Scoutscope's own Instagram, TikTok, YouTube and website. Never in paid ads without asking you.</li>
+              <li><strong>What people see.</strong> The name you chose, club, age group, position, and the clip or the photo and answers. Your name and email stay private.</li>
+              <li><strong>Change your mind any time.</strong> Email us and we take it down. We cannot remove copies other people already shared.</li>
+              <li><strong>If we do not use it,</strong> we delete it within 90 days. We cannot feature everyone, and nobody is paid.</li>
+            </ul>
+            <div class="field" data-field="ok_post"><label class="check"><input type="checkbox" id="ok_post"><span id="ok_post-text"></span></label><p class="error-msg" id="err-ok_post"></p></div>
+            <div class="field" data-field="ok_rights"><label class="check"><input type="checkbox" id="ok_rights"><span>I am allowed to share this video or photo, and I know other players may be visible in it.</span></label><p class="error-msg" id="err-ok_rights"></p></div>
+          </section>
+
+          <div class="submit-area"><button type="submit" class="btn btn-lg btn-block" id="send">Send my clip</button><p class="submit-note">Free. Nothing is posted until you say yes to the finished post.</p></div>
+        </div>
+      </form>
+
+      <section class="form-card" id="done" tabindex="-1" hidden>
+        <h2>Got it. Thank you.</h2>
+        <p>If we pick it, we email you the finished post before anyone else sees it. Reply yes and it goes up.</p>
+        <p>Follow <a href="https://www.instagram.com/scoutscopefc/" target="_blank" rel="noopener">@scoutscopefc</a> to see who gets featured.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p class="fineprint">&copy; <span data-year>2026</span> Scoutscope. Questions? Message <a data-instagram href="https://www.instagram.com/scoutscopefc/" target="_blank" rel="noopener"><span data-handle>@scoutscopefc</span></a> on Instagram<span data-email-wrap hidden> or email <a data-email href="#"></a></span>.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="tapes">Full tapes</a>
+        <a href="privacy">Privacy</a>
+        <a href="terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js?v=1211g"></script>
+  <script src="assets/js/track.js?v=1211h"></script>
+  <script src="assets/js/main.js?v=1217a"></script>
+  <script src="assets/js/community.js?v=1"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943ac2a8a9004751afaca807c9632193"}'></script>
+</body>
+</html>
