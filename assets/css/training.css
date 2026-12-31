@@ -6,15 +6,20 @@
 .tr-hero .lede { color: var(--muted-on-dark); }
 .tr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
 
-/* Example review notes: moments from a game, each pointing at a plan */
+/* Example review: strengths, then weaknesses that point at a plan */
 .tr-notes { background: var(--paper); color: var(--text); border-radius: var(--r-sm); padding: var(--s5); align-self: center; }
 .tr-notes h2 { font-size: 1.75rem; }
 .tr-notes > p { color: var(--muted); font-size: 0.9375rem; margin-top: var(--s2); }
-.tr-notes ol { list-style: none; margin: var(--s4) 0 0; padding: 0; }
-.tr-notes li { display: grid; grid-template-columns: 62px 1fr; gap: var(--s3); padding-block: var(--s4); border-top: 1px solid var(--line); }
-.tr-notes time { font: 700 1.5rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
-.tr-notes li p { line-height: 1.45; }
-.tr-notes li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; margin-bottom: -12px; }
+.tr-notes h3 { margin-top: var(--s5); padding-top: var(--s4); border-top: 2px solid var(--ink); font: 700 1.375rem/1.1 var(--font-display); }
+.tr-notes ul { margin: var(--s2) 0 0; padding-left: 1.2em; line-height: 1.45; }
+.tr-notes li + li { margin-top: var(--s1); }
+.tr-notes dl { margin: 0; }
+.tr-notes dl div { padding-top: var(--s3); }
+.tr-notes dl div + div { margin-top: var(--s2); border-top: 1px solid var(--line); }
+.tr-notes dt { font-weight: 700; }
+.tr-notes dd { margin: 0; line-height: 1.45; }
+.tr-notes dd span { display: block; margin-top: var(--s1); color: var(--muted); font-size: 0.875rem; }
+.tr-notes a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* Focus picker */
 .tr-tabs { display: none; }
@@ -64,7 +69,7 @@
   .tr-weeks b, .tr-weeks strong, .tr-weeks span { display: block; }
   .tr-weeks strong { margin-block: 2px; line-height: 1.3; }
 }
-@media (min-width: 820px) { .tr-steps { grid-template-columns: repeat(4, 1fr); } .tr-steps .step { grid-template-columns: 1fr; } .tr-steps .step h3, .tr-steps .step p { grid-column: 1; } .tr-steps .step-num { grid-row: auto; } }
+@media (min-width: 820px) { .tr-steps { grid-template-columns: repeat(4, 1fr); } .tr-steps .step { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; } .tr-steps .step h3, .tr-steps .step p { grid-column: 1; } .tr-steps .step-num { grid-row: auto; } }
 @media (min-width: 900px) {
   .tr-hero .container { grid-template-columns: 1.1fr 0.9fr; }
   .tr-top { grid-template-columns: 1fr 1fr; gap: var(--s6); }
