@@ -1,0 +1,102 @@
+/* Training plans page. Uses the tokens in styles.css. */
+.tr-hero { background: var(--ink); color: var(--white); padding-block: var(--s7) var(--s8); }
+.tr-hero .container { display: grid; gap: var(--s7); }
+.tr-hero-copy { display: grid; gap: var(--s5); align-content: center; justify-items: start; }
+.tr-hero h1 { font-size: clamp(3rem, 6.4vw, 5.25rem); text-wrap: balance; }
+.tr-hero .lede { color: var(--muted-on-dark); }
+.tr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+
+/* Example review: strengths, then weaknesses that point at a plan */
+.tr-notes { background: var(--paper); color: var(--text); border-radius: var(--r-sm); padding: var(--s5); align-self: center; }
+.tr-notes h2 { font-size: 1.75rem; }
+.tr-notes > p { color: var(--muted); font-size: 0.9375rem; margin-top: var(--s2); }
+.tr-notes h3 { margin-top: var(--s5); padding-top: var(--s4); border-top: 2px solid var(--ink); font: 700 1.375rem/1.1 var(--font-display); }
+.tr-notes ul { margin: var(--s2) 0 0; padding-left: 1.2em; line-height: 1.45; }
+.tr-notes li + li { margin-top: var(--s1); }
+.tr-notes dl { margin: 0; }
+.tr-notes dl div { padding-top: var(--s3); }
+.tr-notes dl div + div { margin-top: var(--s2); border-top: 1px solid var(--line); }
+.tr-notes dt { font-weight: 700; }
+.tr-notes dd { margin: 0; line-height: 1.45; }
+.tr-notes dd span { display: block; margin-top: var(--s1); color: var(--muted); font-size: 0.875rem; }
+.tr-notes a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* Focus picker */
+.tr-tabs { display: none; }
+.js .tr-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.tr-tab { min-height: 56px; padding: var(--s2) var(--s4); text-align: left; background: transparent; color: var(--text); border: 1px solid #b3b0a6; border-radius: var(--r-sm); font: 700 1.25rem/1.1 var(--font-display); cursor: pointer; }
+.tr-tab:hover { border-color: var(--ink); }
+.tr-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--volt); }
+.tr-panel + .tr-panel { margin-top: var(--s8); }
+.js .tr-panel + .tr-panel { margin-top: 0; }
+.tr-panel { min-width: 0; }
+.js .tr-tabs { margin-bottom: var(--s6); }
+.tr-panel:focus-visible { outline-offset: 8px; }
+.tr-top { display: grid; gap: var(--s5); }
+.tr-top h3 { font: italic 800 clamp(2rem, 5vw, 2.75rem)/1 var(--font-display); text-transform: uppercase; }
+.tr-top-copy { display: grid; gap: var(--s3); align-content: center; }
+.tr-where { font-weight: 600; }
+.tr-fig { margin: 0; background: var(--ink); color: var(--white); border-radius: var(--r-sm); overflow: hidden; }
+.tr-fig svg { width: 100%; height: auto; }
+.tr-fig figcaption { padding: 0 var(--s5) var(--s4); color: var(--muted-on-dark); font-size: 0.9375rem; line-height: 1.45; }
+.tr-panel h4 { font: 700 1.5rem/1.1 var(--font-display); margin: var(--s6) 0 var(--s3); }
+
+/* The ten weeks: each block is as wide as the weeks it covers */
+.tr-weeks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.tr-weeks li { padding: var(--s3) 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 104px 1fr; gap: 0 var(--s3); }
+.tr-weeks b { font: 700 1.1875rem/1.3 var(--font-display); }
+.tr-weeks strong { font-weight: 600; }
+.tr-weeks span { grid-column: 2; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+
+.tr-week { width: 100%; border-collapse: collapse; }
+.tr-week th, .tr-week td { text-align: left; vertical-align: top; padding: var(--s3) var(--s4) var(--s3) 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.tr-week tr:first-child > * { border-top: 2px solid var(--ink); }
+.tr-week th { width: 104px; font: 700 1.1875rem/1.3 var(--font-display); }
+.tr-week td strong { display: block; font-weight: 600; }
+.tr-week td { font-size: 0.9375rem; color: var(--muted); }
+.tr-week td strong { color: var(--text); font-size: 1rem; }
+.tr-care { margin-top: var(--s5); padding: var(--s4); background: #fdf3d9; color: #4d3600; border-radius: var(--r-sm); font-size: 0.9375rem; }
+.tr-foot { margin-top: var(--s6); color: var(--muted); max-width: 44rem; }
+
+.tr-steps { grid-template-columns: 1fr; }
+.price-card .tr-after { color: var(--text); font-weight: 600; font-size: 1rem; }
+
+@media (min-width: 700px) {
+  .js .tr-tabs { grid-template-columns: repeat(3, 1fr); }
+  .tr-weeks { grid-template-columns: 2fr 3fr 3fr 2fr; gap: var(--s2); border: 0; }
+  .tr-weeks li { display: block; border-top: 6px solid var(--ink); border-bottom: 0; padding: var(--s3) var(--s2) 0 0; }
+  .tr-weeks li:last-child { border-top-color: var(--volt); }
+  .tr-weeks b, .tr-weeks strong, .tr-weeks span { display: block; }
+  .tr-weeks strong { margin-block: 2px; line-height: 1.3; }
+}
+@media (min-width: 820px) { .tr-steps { grid-template-columns: repeat(4, 1fr); } .tr-steps .step { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; } .tr-steps .step h3, .tr-steps .step p { grid-column: 1; } .tr-steps .step-num { grid-row: auto; } }
+@media (min-width: 900px) {
+  .tr-hero .container { grid-template-columns: 1.1fr 0.9fr; }
+  .tr-top { grid-template-columns: 1fr 1fr; gap: var(--s6); }
+  .js .tr-plan { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s7); align-items: start; }
+  .js .tr-tabs { margin-bottom: 0; grid-template-columns: 1fr; position: sticky; top: 100px; }
+}
+
+/* Season fit: a week, then the hour inside it (widths follow the minutes) */
+.tr-sub { font: 700 1.5rem/1.1 var(--font-display); margin-bottom: var(--s3); }
+.tr-days, .tr-hour { margin: 0; padding: 0; list-style: none; display: grid; }
+.tr-days { border-top: 2px solid var(--ink); margin-bottom: var(--s7); }
+.tr-days li, .tr-hour li { display: grid; grid-template-columns: 72px 1fr; gap: var(--s3); align-items: baseline; padding: var(--s3); }
+.tr-days li { border-bottom: 1px solid var(--line); }
+.tr-days b, .tr-hour b { font: 700 1.25rem/1.2 var(--font-display); }
+.tr-days .is-us { background: var(--ink); color: var(--white); font-weight: 600; }
+.tr-days .is-us b { color: var(--volt); }
+.tr-hour { gap: var(--s1); }
+.tr-hour li { background: var(--volt); color: var(--ink); min-height: calc(var(--m) * 4px + 16px); align-items: center; }
+@media (min-width: 820px) {
+  .tr-days { grid-template-columns: repeat(7, 1fr); }
+  .tr-days li { display: block; min-height: 104px; border-bottom: 0; border-left: 1px solid var(--line); line-height: 1.35; }
+  .tr-days li:first-child { border-left: 0; }
+  .tr-days b, .tr-hour b { display: block; margin-bottom: var(--s1); }
+  .tr-hour { grid-template-columns: 1fr 2fr 2fr 1fr; }
+  .tr-hour li { display: block; min-height: 96px; line-height: 1.35; }
+}
+
+/* Home page teaser */
+.tr-teaser { display: grid; gap: var(--s5); justify-items: start; }
+.tr-teaser p { max-width: 38rem; }
