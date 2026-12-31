@@ -2606,3 +2606,9 @@ body:has(.panel-center) .page-head .container {
 .option .price strong { font-size: clamp(4rem, 15vw, 5.5rem); }
 .meet h2 { text-wrap: balance; }
 @media (max-width: 479px) { .option .price span { font-size: 1.125rem; letter-spacing: 0.04em; } }
+
+/* Planned regular price, crossed out next to the launch price */
+.was { text-decoration: line-through; text-decoration-thickness: 2px; }
+.price .was { color: var(--muted); font: 700 2.25rem/1 var(--font-display); }
+.price { flex-wrap: wrap; }
+.summary-top .was { margin-left: auto; margin-right: var(--s3); font: 700 1.5rem/1 var(--font-display); }

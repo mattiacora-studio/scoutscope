@@ -28,12 +28,14 @@
     if (paid) text(".page-head .eyebrow", "Next step");
     text(".summary-top span", "Training package");
     text(".summary-top strong", paid ? "Paid" : "$499");
-    text(".summary-line", "Highlight video, game review and a custom 10-week plan.");
+    var price = document.querySelector(".summary-top strong");
+    if (price && !paid) price.insertAdjacentHTML("beforebegin", '<s class="was"><span class="visually-hidden">Planned regular price </span>$599</s>');
+    text(".summary-line", (paid ? "" : "Launch price. ") + "Highlight video, game review and a custom 10-week plan.");
     var items = ["Highlight video, edited by hand", "Video call to review your game", "Written strengths and areas to improve", "Custom 10-week training plan", "A check-in every week"];
     all(".order-aside .summary li", function (li, i) { if (items[i]) li.querySelector("span").textContent = items[i]; else li.remove(); });
     var consent = document.querySelector('label.check #consent_guardian + span');
     if (consent) consent.firstChild.textContent = consent.firstChild.textContent.replace("to make this video", "for the video, game review and training plan");
-    text(".submit-note", paid ? "Nothing more to pay." : "You will pay $499 on the next page. Nothing is charged yet.");
+    text(".submit-note", paid ? "Nothing more to pay." : "You will pay the $499 launch price on the next page. Nothing is charged yet.");
     if (paid) document.getElementById("submit-btn").firstChild.textContent = " Send ";
   }
 
