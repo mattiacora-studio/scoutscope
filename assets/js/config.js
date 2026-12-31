@@ -25,7 +25,7 @@ window.SCOUTSCOPE = {
   // plan.js picks the price and the Stripe Payment Link by date. index.html and training.html carry the same moment.
   trainingLaunchEnds: "2027-02-01T05:00:00Z",
   trainingPaymentLink: "https://buy.stripe.com/fZu7sN95zfQL1M9cCm57W01",
-  trainingPaymentLinkRegular: "", // the $599 link goes here before February 1
+  trainingPaymentLinkRegular: "https://buy.stripe.com/fZu5kFftXgUP62p31M57W03",
   // The page where families book their call.
   bookingLink: "https://calendar.app.google/c9356Pn8budredZK6",
 
