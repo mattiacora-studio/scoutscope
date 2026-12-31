@@ -23,7 +23,7 @@
 
   if (document.getElementById("order-form")) {
     document.title = "Training package | Scoutscope";
-    all("[data-promo-until]", function (el) { el.hidden = true; });
+    all("[data-promo]", function (el) { el.hidden = true; });
     text(".page-head .lede", paid ? "You have already paid. We need this to start on the video, game review and plan." : "You will pay on the next page. Nothing is charged until then.");
     if (paid) text(".page-head .eyebrow", "Next step");
     text(".summary-top span", "Training package");
