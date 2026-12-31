@@ -1,0 +1,102 @@
+/* Recruiting guide. Uses the tokens in styles.css. */
+.rg-hero { background: var(--ink); color: var(--white); padding-block: var(--s7); }
+.rg-hero .container { display: grid; gap: var(--s6); }
+.rg-hero h1 { font-size: clamp(2.75rem, 7vw, 5rem); text-wrap: balance; }
+.rg-hero .lede { margin-top: var(--s4); }
+.rg-picks { display: grid; gap: var(--s5); }
+.rg-pick { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rg-pick legend { padding: 0; margin-bottom: var(--s3); font: 700 1.375rem/1.2 var(--font-display); }
+.rg-opts { display: grid; gap: var(--s2); grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.rg-opts.is-level { grid-template-columns: 1fr 1fr; }
+.rg-opts label { position: relative; display: block; cursor: pointer; }
+.rg-opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rg-opts span { display: grid; place-items: center; min-height: 52px; padding: var(--s2); text-align: center; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: var(--r-sm); font: 700 1.25rem/1.1 var(--font-display); }
+.rg-opts:not(.is-level) span { min-height: 64px; font-size: 1.75rem; }
+.rg-opts label:hover span { border-color: var(--white); }
+.rg-opts input:checked + span { background: var(--volt); border-color: var(--volt); color: var(--ink); }
+.rg-opts input:focus-visible + span { outline: 3px solid var(--volt); outline-offset: 3px; }
+.rg-note { color: var(--muted-on-dark); font-size: 0.9375rem; }
+
+/* The answer for the grade and level picked */
+.rg-answer { display: grid; gap: var(--s7); }
+.rg-now { display: grid; gap: var(--s4); align-content: start; }
+.rg-now h2 { text-wrap: balance; }
+.rg-now p { max-width: 36rem; }
+.rg-count { display: flex; align-items: center; gap: var(--s4); padding: var(--s4) var(--s5); background: var(--ink); color: var(--white); border-radius: var(--r-sm); }
+.rg-count b { font: italic 800 3.75rem/0.9 var(--font-display); color: var(--volt); font-variant-numeric: tabular-nums; }
+.rg-count span { line-height: 1.4; }
+.rg-src { font-size: 0.875rem; color: var(--muted); }
+.rg-do h3 { font: 700 1.75rem/1.1 var(--font-display); }
+.rg-do > p { color: var(--muted); margin-top: var(--s1); font-size: 0.9375rem; }
+.rg-list { margin: var(--s4) 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.rg-list li { border-bottom: 1px solid var(--line); }
+.rg-list .check { padding: var(--s4) 0; }
+.rg-list .check span { font-size: 1rem; }
+.rg-list .check strong { display: block; font-weight: 600; }
+.rg-list input:checked + span { color: var(--muted); }
+.rg-list input:checked + span strong { text-decoration: line-through; }
+.rg-list a { font-weight: 600; }
+
+/* Four school years, with the dates that matter */
+.rg-track { margin-top: var(--s7); }
+.rg-years { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-block: 60px 56px; }
+.rg-years div { height: 44px; display: grid; place-items: center; background: var(--paper-2); font: 700 1.125rem/1 var(--font-display); border-left: 2px solid var(--paper); }
+.rg-years div:first-child { border-left: 0; }
+.rg-years .is-you { background: var(--ink); color: var(--white); }
+.rg-pin { position: absolute; width: 2px; background: var(--ink); left: calc(var(--x) * 1%); }
+.rg-pin span { position: absolute; font-size: 0.875rem; line-height: 1.25; white-space: nowrap; padding-inline: var(--s2); }
+.rg-pin b { display: block; font: 700 1.125rem/1.1 var(--font-display); }
+.rg-pin.up { bottom: 0; height: 88px; }
+.rg-pin.up span { top: -8px; right: 0; text-align: right; }
+.rg-pin.down { top: 0; height: 92px; }
+.rg-pin.down span { bottom: -8px; left: 0; }
+.rg-pin.you { background: var(--volt); left: 0; width: calc(var(--x) * 1%); bottom: 0; height: 6px; }
+
+/* Dates table */
+.rg-table { width: 100%; border-collapse: collapse; }
+.rg-table th, .rg-table td { text-align: left; vertical-align: top; padding: var(--s4) var(--s4) var(--s4) 0; border-bottom: 1px solid #cfccc1; line-height: 1.45; }
+.rg-table thead th { border-bottom: 2px solid var(--ink); font-weight: 600; font-size: 0.9375rem; }
+.rg-table tbody th { white-space: nowrap; font: 700 1.375rem/1.2 var(--font-display); }
+.rg-small { margin-top: var(--s5); font-size: 0.9375rem; color: var(--muted); max-width: 46rem; }
+@media (max-width: 699px) {
+  .rg-table thead { display: none; }
+  .rg-table tr { display: block; padding-block: var(--s4); border-bottom: 1px solid #cfccc1; }
+  .rg-table tbody tr:first-child { border-top: 2px solid var(--ink); }
+  .rg-table th, .rg-table td { display: block; border: 0; padding: var(--s1) 0; }
+  .rg-table td[data-l]::before { content: attr(data-l) ": "; font-weight: 600; }
+}
+
+/* Email builder */
+.rg-mail { display: grid; gap: var(--s6); }
+.rg-mail form { display: grid; gap: var(--s4); align-content: start; }
+.rg-letter { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s5); align-self: start; }
+.rg-letter .rg-subj { font-weight: 600; padding-bottom: var(--s4); margin-bottom: var(--s4); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.rg-letter .rg-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.rg-letter mark { background: #fbe9bb; color: var(--ink); border-radius: 3px; padding: 0 3px; }
+.rg-letter .row { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+.rg-letter .btn-ghost { color: var(--text); border-color: #b3b0a6; }
+
+/* Questions about a school */
+.rg-fit { list-style: none; margin: 0; padding: 0; display: grid; border-top: 2px solid var(--ink); }
+.rg-fit li { padding: var(--s4) 0; border-bottom: 1px solid #cfccc1; }
+.rg-fit h3 { font: 700 1.5rem/1.15 var(--font-display); }
+.rg-fit p { color: var(--muted); margin-top: var(--s1); }
+
+.rg-ask-photo { width: 100%; max-width: 320px; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 12%; border-radius: var(--r-lg); }
+
+@media (min-width: 700px) { .rg-opts.is-level { grid-template-columns: repeat(6, minmax(0, 1fr)); } .rg-fit { grid-template-columns: 1fr 1fr; column-gap: var(--s7); } }
+@media (min-width: 900px) {
+  .rg-answer { grid-template-columns: 1fr 1fr; gap: var(--s8); }
+  .rg-mail { grid-template-columns: 1fr 1fr; gap: var(--s7); }
+  .rg-letter { position: sticky; top: 92px; }
+}
+@media (max-width: 899px) { #answer { scroll-margin-top: 72px; } }
+@media (max-width: 479px) { .rg-pin span { font-size: 0.8125rem; } }
+
+/* Enquiry form */
+.ask .section-head { margin-bottom: var(--s6); }
+.ask-form { display: grid; gap: var(--s5); }
+.ask-form .btn { justify-self: start; }
+.ask-done { display: grid; gap: var(--s3); padding: var(--s6) var(--s5); background: var(--ink); color: var(--white); border-radius: var(--r-lg); }
+.ask-done h3 { font: italic 800 2.25rem/1 var(--font-display); text-transform: uppercase; }
+@media (min-width: 900px) { .ask { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s8); align-items: start; } }
