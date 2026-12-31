@@ -21,8 +21,12 @@ window.SCOUTSCOPE = {
 
   // Stripe Payment Link for the $99 video (starts with https://buy.stripe.com/).
   stripePaymentLink: "https://buy.stripe.com/28E9AVbdH1ZV3UhcCm57W00",
-  // Stripe Payment Link for the $499 training package, and the page where families book their call.
+  // Training package: the $499 launch price ends at midnight Eastern after January 31, 2027, then it is $599.
+  // plan.js picks the price and the Stripe Payment Link by date. index.html and training.html carry the same moment.
+  trainingLaunchEnds: "2027-02-01T05:00:00Z",
   trainingPaymentLink: "https://buy.stripe.com/fZu7sN95zfQL1M9cCm57W01",
+  trainingPaymentLinkRegular: "", // the $599 link goes here before February 1
+  // The page where families book their call.
   bookingLink: "https://calendar.app.google/c9356Pn8budredZK6",
 
   // Upload limits. maxFileGB must be at or below the Storage global file size limit in Supabase.

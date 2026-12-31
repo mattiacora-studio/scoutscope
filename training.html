@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1231c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1231f">
   <link rel="stylesheet" href="assets/css/training.css?v=4">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Scoutscope">
@@ -39,6 +39,7 @@
         "offers": {
           "@type": "Offer",
           "price": "499.00",
+          "priceValidUntil": "2027-01-31",
           "priceCurrency": "USD",
           "url": "https://scoutscopefc.com/training"
         }
@@ -144,7 +145,7 @@
             <a class="btn btn-lg" href="#ask">Tell us about your player</a>
             <a class="hero-more" href="#plans">See example plans</a>
           </div>
-          <p class="hero-proof"><s class="was"><span class="visually-hidden">Planned regular price </span>$599</s> $499 launch price, with your highlight video included.</p>
+          <p class="hero-proof"><span data-promo-until="2027-02-01T05:00:00Z"><s class="was"><span class="visually-hidden">Planned regular price </span>$599</s> $499 launch price until January 31,</span><span data-promo-from="2027-02-01T05:00:00Z" hidden>$599,</span> with your highlight video included.</p>
         </div>
         <div class="tr-notes">
           <h2>What a review looks like</h2>
@@ -415,8 +416,9 @@
             <li><svg aria-hidden="true"><use href="assets/img/icons.svg#check"></use></svg><div><strong>A 15-minute check-in every week</strong><span>We look at how it went and change the plan if we need to.</span></div></li>
           </ul>
           <div class="price-card">
-            <div class="price"><s class="was"><span class="visually-hidden">Planned regular price </span>$599</s><strong>$499</strong><span>launch price</span></div>
-            <p class="tr-after">$100 off for now. The price goes to $599 when the launch offer ends.</p>
+            <div class="price" data-promo-until="2027-02-01T05:00:00Z"><s class="was"><span class="visually-hidden">Planned regular price </span>$599</s><strong>$499</strong><span>until January 31</span></div>
+            <div class="price" data-promo-from="2027-02-01T05:00:00Z" hidden><strong>$599</strong><span>one payment</span></div>
+            <p class="tr-after" data-promo-until="2027-02-01T05:00:00Z">$499 is our launch price. It goes to $599 on February 1.</p>
             <p>One payment for the full 10 weeks, highlight video included.</p>
             <a class="btn btn-block btn-lg" href="#ask">Tell us about your player</a>
             <p class="fine">Fill in a short form and we will email you back with the next steps. You don&rsquo;t pay until we have agreed it is a good fit. <a href="terms#training">Terms and refunds</a></p>
@@ -527,9 +529,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=1231a"></script>
+  <script src="assets/js/config.js?v=1231f"></script>
   <script src="assets/js/track.js?v=1211h"></script>
-  <script src="assets/js/main.js?v=1231a"></script>
+  <script src="assets/js/main.js?v=1231f"></script>
   <script src="assets/js/training.js?v=1"></script>
   <script src="assets/js/training-form.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943ac2a8a9004751afaca807c9632193"}'></script>

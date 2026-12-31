@@ -30,6 +30,11 @@
     var until = Date.parse(el.getAttribute("data-promo-until"));
     if (!isNaN(until) && Date.now() >= until) el.hidden = true;
   });
+  // The other half: data-promo-from starts hidden in the page and shows from that moment on.
+  qsa("[data-promo-from]").forEach(function (el) {
+    var from = Date.parse(el.getAttribute("data-promo-from"));
+    if (!isNaN(from) && Date.now() >= from) el.hidden = false;
+  });
 
   // Header menu (phones and tablets)
   (function () {

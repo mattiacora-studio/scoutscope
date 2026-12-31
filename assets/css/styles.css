@@ -2615,3 +2615,13 @@ body:has(.panel-center) .page-head .container {
 .price .was { color: var(--muted); font: 700 2.25rem/1 var(--font-display); }
 .price { flex-wrap: wrap; }
 .summary-top .was { margin-left: auto; margin-right: var(--s3); font: 700 1.5rem/1 var(--font-display); }
+[data-promo-until][hidden], [data-promo-from][hidden] { display: none; }
+
+/* A player's own page to share */
+.player { display: grid; gap: var(--s6); max-width: 960px; }
+.player .tape { width: 100%; }
+.player-facts { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0; }
+.player-facts dt { color: var(--muted); font-size: 0.9375rem; }
+.player-facts dd { margin: 0; font: 700 1.375rem/1.25 var(--font-display); }
+.player-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
+.player-share p { margin: 0; }
