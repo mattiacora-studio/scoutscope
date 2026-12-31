@@ -41,6 +41,7 @@ window.SCOUTSCOPE = {
   samples: [
     { title: "Kylie Nadaner", star: true, short: "Center back / Left back", meta: "Orlando Pride", type: "mp4", id: "assets/samples/kylie-nadaner.mp4", poster: "assets/samples/kylie-nadaner.jpg", full: "tapes#kylie-nadaner" },
     { title: "Erika Zschuppe", star: true, short: "Forward / Midfielder", meta: "Florida Gulf Coast University", type: "mp4", id: "assets/samples/erika-zschuppe.mp4", poster: "assets/samples/erika-zschuppe.jpg", full: "" },
+    { title: "Josh Gillette", short: "Latest work: Fullback / Forward", meta: "Class of 2027", type: "mp4", id: "assets/samples/josh-gillette.mp4", poster: "assets/samples/josh-gillette.jpg", full: "tapes#josh-gillette" },
     { title: "Glenn Gallacher", short: "Central / Defensive mid", meta: "", type: "mp4", id: "assets/samples/glenn-gallacher.mp4", poster: "assets/samples/glenn-gallacher.jpg", full: "tapes#glenn-gallacher" },
     { title: "Domenic Bellissimo", short: "English and Italian cuts", meta: "", type: "mp4", id: "assets/samples/domenic-bellissimo.mp4", poster: "assets/samples/domenic-bellissimo.jpg", full: "tapes#domenic-bellissimo" },
     { title: "August Arias", short: "Striker / Winger / CAM", meta: "", type: "mp4", id: "assets/samples/august-arias.mp4", poster: "assets/samples/august-arias.jpg", full: "tapes#august-arias" },
