@@ -2528,7 +2528,7 @@ body:has(.panel-center) .page-head .container {
 .menu-tag { margin-left: var(--s3); background: var(--volt); color: var(--ink); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
 .nav a[aria-current="page"] { color: var(--white); }
 @media (min-width: 820px) and (max-width: 979px) { .nav { display: none; } }
-@media (max-width: 1099px) { .nav .nav-xwide { display: none; } }
+@media (max-width: 1179px) { .nav .nav-xwide { display: none; } }
 @media (min-width: 980px) { .menu-btn, .menu-panel { display: none !important; } }
 
 /* Offer strip for the $99 video (plan.js hides [data-promo] on training package orders) */
