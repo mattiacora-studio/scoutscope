@@ -9,6 +9,7 @@
 
   var C = window.SCOUTSCOPE || {};
   var S = window.SCOUTSCOPE_STATE || {};
+  var PLAN = window.ssPlan || null; // training package (plan.js), or null for the $99 video
 
   var VIDEO_EXT = /\.(mp4|mov|m4v|mkv|webm)$/i;
   var IMAGE_EXT = /\.(jpe?g|png|webp|heic|heif)$/i;
@@ -719,7 +720,7 @@
       player_instagram: orNull(ig),
       achievements: orNull(val("achievements")),
       veo_link: orNull(linkParts().stored),
-      game_details: orNull(linkParts().overflow.map(function (l) { return "[Game link: " + l + "] "; }).join("") + uploadedKeys().map(function (k) { return "[Uploaded file: " + k + "] "; }).join("") + val("game_details")),
+      game_details: orNull((PLAN ? PLAN.marker : "") + linkParts().overflow.map(function (l) { return "[Game link: " + l + "] "; }).join("") + uploadedKeys().map(function (k) { return "[Uploaded file: " + k + "] "; }).join("") + val("game_details")),
       parent_name: val("parent_name"),
       parent_email: val("parent_email"),
       parent_phone: orNull(val("parent_phone")),
@@ -768,12 +769,13 @@
           id: state.id,
           player: state.row.player_first + " " + state.row.player_last,
           email: state.row.parent_email,
+          plan: PLAN ? "training" : undefined,
         })
       );
     } catch (e) {
       /* storage can be blocked, pay page still works with just the id */
     }
-    progressTitle.textContent = "Saved. Taking you to secure checkout";
+    progressTitle.textContent = PLAN && PLAN.paid ? "Saved" : "Saved. Taking you to secure checkout";
     progressText.textContent = "Your details and footage are saved.";
     window.removeEventListener("beforeunload", warnLeave);
     if (window.ssTrack) window.ssTrack("order_submit");
@@ -782,10 +784,11 @@
 
   // Straight to Stripe. pay stays as the fallback and for links sent in reminders.
   function checkoutUrl() {
+    if (PLAN && PLAN.paid) return "thanks?plan=training&form=1";
     var fallback = "pay?ref=" + encodeURIComponent(state.id);
     if (!S.stripeReady) return fallback;
     try {
-      var u = new URL(C.stripePaymentLink);
+      var u = new URL(PLAN ? PLAN.payLink : C.stripePaymentLink);
       u.searchParams.set("client_reference_id", state.id);
       u.searchParams.set("prefilled_email", state.row.parent_email);
       return u.toString();
@@ -919,7 +922,7 @@
 
   // Back button from checkout: show the pay page, so the order is not sent twice.
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted && state.rowSaved) window.location.replace("pay?ref=" + encodeURIComponent(state.id));
+    if (e.persisted && state.rowSaved) window.location.replace(PLAN ? checkoutUrl() : "pay?ref=" + encodeURIComponent(state.id));
   });
 
   // ---------- saved draft ----------
