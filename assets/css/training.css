@@ -77,6 +77,26 @@
   .js .tr-tabs { margin-bottom: 0; grid-template-columns: 1fr; position: sticky; top: 100px; }
 }
 
+/* Season fit: a week, then the hour inside it (widths follow the minutes) */
+.tr-sub { font: 700 1.5rem/1.1 var(--font-display); margin-bottom: var(--s3); }
+.tr-days, .tr-hour { margin: 0; padding: 0; list-style: none; display: grid; }
+.tr-days { border-top: 2px solid var(--ink); margin-bottom: var(--s7); }
+.tr-days li, .tr-hour li { display: grid; grid-template-columns: 72px 1fr; gap: var(--s3); align-items: baseline; padding: var(--s3); }
+.tr-days li { border-bottom: 1px solid var(--line); }
+.tr-days b, .tr-hour b { font: 700 1.25rem/1.2 var(--font-display); }
+.tr-days .is-us { background: var(--ink); color: var(--white); font-weight: 600; }
+.tr-days .is-us b { color: var(--volt); }
+.tr-hour { gap: var(--s1); }
+.tr-hour li { background: var(--volt); color: var(--ink); min-height: calc(var(--m) * 4px + 16px); align-items: center; }
+@media (min-width: 820px) {
+  .tr-days { grid-template-columns: repeat(7, 1fr); }
+  .tr-days li { display: block; min-height: 104px; border-bottom: 0; border-left: 1px solid var(--line); line-height: 1.35; }
+  .tr-days li:first-child { border-left: 0; }
+  .tr-days b, .tr-hour b { display: block; margin-bottom: var(--s1); }
+  .tr-hour { grid-template-columns: 1fr 2fr 2fr 1fr; }
+  .tr-hour li { display: block; min-height: 96px; line-height: 1.35; }
+}
+
 /* Home page teaser */
 .tr-teaser { display: grid; gap: var(--s5); justify-items: start; }
 .tr-teaser p { max-width: 38rem; }
