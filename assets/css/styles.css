@@ -2591,6 +2591,8 @@ body:has(.panel-center) .page-head .container {
 .meet-copy { display: grid; gap: var(--s4); justify-items: start; }
 .meet-copy p { max-width: 36rem; }
 .meet .hero-more { color: var(--text); }
+.why-list { display: grid; gap: var(--s4); margin: 0; padding: 0; list-style: none; max-width: 36rem; }
+.why-list strong { display: block; font: 700 1.375rem/1.2 var(--font-display); }
 @media (min-width: 820px) { .meet { grid-template-columns: 5fr 7fr; gap: var(--s8); } .meet img { aspect-ratio: 4 / 5; } }
 
 /* Home: the two things you can buy */
