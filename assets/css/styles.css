@@ -2571,3 +2571,38 @@ body:has(.panel-center) .page-head .container {
 .link-remove { background: none; border: 0; padding: 8px 4px; color: var(--muted); font: inherit; font-size: 0.875rem; text-decoration: underline; cursor: pointer; }
 .link-add { justify-self: start; margin-top: var(--s3); background: none; border: 1.5px dashed #b2aea2; border-radius: var(--r-sm); padding: 10px var(--s4); font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 44px; }
 .link-add:hover { border-color: var(--ink); }
+
+/* Home: the two best-known players, big, above the picker */
+.stars { display: grid; gap: var(--s6); margin-bottom: var(--s7); }
+.star { display: grid; gap: var(--s2); align-content: start; }
+.star-media { position: relative; aspect-ratio: 16 / 9; background: var(--ink); border-radius: var(--r-lg); overflow: hidden; margin-bottom: var(--s2); }
+.star-media img, .star-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.star-media video { object-fit: contain; }
+.star h3, .more-title { font: italic 800 clamp(1.75rem, 4vw, 2.25rem)/1 var(--font-display); text-transform: uppercase; }
+.star-badge { font: 700 1.375rem/1.15 var(--font-display); }
+.star p:last-child { color: var(--muted); }
+.star p a { color: var(--text); font-weight: 600; }
+.more-title { margin-bottom: var(--s4); }
+@media (min-width: 820px) { .stars { grid-template-columns: 1fr 1fr; } }
+
+/* Home and training: who does the work */
+.meet { display: grid; gap: var(--s6); align-items: center; }
+.meet img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 12%; border-radius: var(--r-lg); }
+.meet-copy { display: grid; gap: var(--s4); justify-items: start; }
+.meet-copy p { max-width: 36rem; }
+.meet .hero-more { color: var(--text); }
+@media (min-width: 820px) { .meet { grid-template-columns: 5fr 7fr; gap: var(--s8); } .meet img { aspect-ratio: 4 / 5; } }
+
+/* Home: the two things you can buy */
+.options { display: grid; gap: var(--s5); }
+.option { align-content: start; grid-template-rows: auto auto auto 1fr auto auto; }
+.option h3 { font: italic 800 clamp(1.9rem, 4vw, 2.5rem)/1 var(--font-display); text-transform: uppercase; }
+.price-card.option .option-for { font-size: 1.0625rem; color: var(--text); }
+.option .checklist { gap: var(--s3); align-content: start; }
+.option .checklist svg { color: var(--volt-deep); }
+.btn-dark { background: var(--ink); color: var(--white); }
+.btn-dark:hover { background: var(--ink-3); color: var(--white); }
+@media (min-width: 820px) { .options { grid-template-columns: 1fr 1fr; } .option { padding: var(--s6); } }
+.option .price strong { font-size: clamp(4rem, 15vw, 5.5rem); }
+.meet h2 { text-wrap: balance; }
+@media (max-width: 479px) { .option .price span { font-size: 1.125rem; letter-spacing: 0.04em; } }

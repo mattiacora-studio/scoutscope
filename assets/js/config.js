@@ -33,10 +33,11 @@ window.SCOUTSCOPE = {
   //   vimeo:   id is the number in the URL
   //   mp4:     id is a file path like "assets/samples/ethan.mp4"
   //   poster:  optional image path like "assets/samples/ethan.jpg" (keep it on this site)
+  // star: true shows the player in the big pair above the picker (the card itself is in index.html).
   // Only add a player's name and video with their family's OK.
   samples: [
-    { title: "Kylie Nadaner", short: "Center back / Left back", meta: "Orlando Pride", type: "mp4", id: "assets/samples/kylie-nadaner.mp4", poster: "assets/samples/kylie-nadaner.jpg", full: "tapes#kylie-nadaner" },
-    { title: "Erika Zschuppe", short: "Forward / Midfielder", meta: "Florida Gulf Coast University", type: "mp4", id: "assets/samples/erika-zschuppe.mp4", poster: "assets/samples/erika-zschuppe.jpg", full: "" },
+    { title: "Kylie Nadaner", star: true, short: "Center back / Left back", meta: "Orlando Pride", type: "mp4", id: "assets/samples/kylie-nadaner.mp4", poster: "assets/samples/kylie-nadaner.jpg", full: "tapes#kylie-nadaner" },
+    { title: "Erika Zschuppe", star: true, short: "Forward / Midfielder", meta: "Florida Gulf Coast University", type: "mp4", id: "assets/samples/erika-zschuppe.mp4", poster: "assets/samples/erika-zschuppe.jpg", full: "" },
     { title: "Glenn Gallacher", short: "Central / Defensive mid", meta: "", type: "mp4", id: "assets/samples/glenn-gallacher.mp4", poster: "assets/samples/glenn-gallacher.jpg", full: "tapes#glenn-gallacher" },
     { title: "Domenic Bellissimo", short: "English and Italian cuts", meta: "", type: "mp4", id: "assets/samples/domenic-bellissimo.mp4", poster: "assets/samples/domenic-bellissimo.jpg", full: "tapes#domenic-bellissimo" },
     { title: "August Arias", short: "Striker / Winger / CAM", meta: "", type: "mp4", id: "assets/samples/august-arias.mp4", poster: "assets/samples/august-arias.jpg", full: "tapes#august-arias" },

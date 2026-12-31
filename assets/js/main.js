@@ -165,10 +165,27 @@
     }
   }
 
+  // The two big covers on the home page play in place.
+  qsa("[data-star]").forEach(function (card) {
+    var stage = card.querySelector(".star-media");
+    var file = "assets/samples/" + card.getAttribute("data-star") + ".mp4";
+    var s = (C.samples || []).filter(function (x) { return x && x.id === file; })[0];
+    if (!stage || !s || !safeId(s.type, s.id)) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sample-play";
+    btn.setAttribute("aria-label", "Play " + s.title);
+    var circle = document.createElement("span");
+    circle.appendChild(icon("play"));
+    btn.appendChild(circle);
+    btn.addEventListener("click", function () { mountPlayer(stage, s, s.id); });
+    stage.appendChild(btn);
+  });
+
   function renderSamples() {
     if (!grid || !empty) return;
     var list = (C.samples || []).filter(function (s) {
-      return s && safeId(s.type, s.id);
+      return s && !s.star && safeId(s.type, s.id);
     });
 
     if (!list.length) {
