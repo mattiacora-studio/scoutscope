@@ -2531,7 +2531,7 @@ body:has(.panel-center) .page-head .container {
 @media (max-width: 1099px) { .nav .nav-xwide { display: none; } }
 @media (min-width: 980px) { .menu-btn, .menu-panel { display: none !important; } }
 
-/* January launch offer strip (hidden by main.js after data-promo-until) */
+/* Offer strip for the $99 video (plan.js hides [data-promo] on training package orders) */
 .promo-strip {
   background: var(--volt);
   color: var(--ink);
