@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=1218c">
-  <link rel="stylesheet" href="assets/css/training.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1231a">
+  <link rel="stylesheet" href="assets/css/training.css?v=4">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Scoutscope">
   <meta property="og:title" content="Soccer Game Review and 10-Week Training Plan | Scoutscope">
@@ -63,7 +63,7 @@
           <h1 id="tr-title">See what to fix. Then fix it.</h1>
           <p class="lede">We watch your full game and all your clips, talk you through your strengths and what to improve, and build a 10&#8209;week plan that fits around your season.</p>
           <div class="tr-actions">
-            <a class="btn btn-lg" href="mailto:info@scoutscopefc.com?subject=10-week%20training%20plan&amp;body=Player%27s%20name%20and%20age%3A%0APosition%3A%0AWhat%20they%20want%20to%20work%20on%3A%0ALink%20to%20a%20game%20or%20training%20clips%3A">Email us to start</a>
+            <a class="btn btn-lg" href="#ask">Tell us about your player</a>
             <a class="hero-more" href="#plans">See example plans</a>
           </div>
           <p class="hero-proof">$499 launch price, with your highlight video included.</p>
@@ -85,7 +85,19 @@
       </div>
     </section>
 
-    <section class="section on-paper" aria-labelledby="tr-how">
+    <section class="section on-paper" aria-labelledby="mattia-title">
+      <div class="container meet">
+        <img src="assets/img/about/bremen-portrait.jpg" width="1000" height="1250" alt="Mattia Cora in the green and white Werder Bremen shirt" loading="lazy">
+        <div class="meet-copy">
+          <h2 id="mattia-title">I&rsquo;m Mattia. I build your plan.</h2>
+          <p class="lede">I played for Werder Bremen&rsquo;s third team in Germany and trained every week with the reserves. Before that I played U19 soccer in Madrid.</p>
+          <p>I&rsquo;ve trained next to players who went on to the Bundesliga, so I&rsquo;ve seen that level up close. I watch your whole game, then build the plan around what you do well and what you need to work on.</p>
+          <a class="hero-more" href="about">Read my story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section on-paper-2" aria-labelledby="tr-how">
       <div class="container">
         <div class="section-head"><h2 id="tr-how">How it works</h2></div>
         <ol class="steps tr-steps" role="list">
@@ -97,7 +109,7 @@
       </div>
     </section>
 
-    <section class="section on-paper-2" id="plans" aria-labelledby="tr-plans">
+    <section class="section on-paper" id="plans" aria-labelledby="tr-plans">
       <div class="container">
         <div class="section-head">
           <h2 id="tr-plans">Pick a focus, see a plan</h2>
@@ -287,7 +299,7 @@
       </div>
     </section>
 
-    <section class="section on-paper" aria-labelledby="tr-fit">
+    <section class="section on-paper-2" aria-labelledby="tr-fit">
       <div class="container">
         <div class="section-head">
           <h2 id="tr-fit">Fits around your season</h2>
@@ -328,14 +340,80 @@
             <div class="price"><strong>$499</strong><span>launch price</span></div>
             <p class="tr-after">$100 off for now. The price goes to $599 when the launch offer ends.</p>
             <p>One payment for the full 10 weeks, highlight video included.</p>
-            <a class="btn btn-block btn-lg" href="mailto:info@scoutscopefc.com?subject=10-week%20training%20plan&amp;body=Player%27s%20name%20and%20age%3A%0APosition%3A%0AWhat%20they%20want%20to%20work%20on%3A%0ALink%20to%20a%20game%20or%20training%20clips%3A">Email us to start</a>
-            <p class="fine">Tell us about the player and we will reply with the next steps. You don&rsquo;t pay until we have agreed it is a good fit.</p>
+            <a class="btn btn-block btn-lg" href="#ask">Tell us about your player</a>
+            <p class="fine">Fill in a short form and we will email you back with the next steps. You don&rsquo;t pay until we have agreed it is a good fit. <a href="terms#training">Terms and refunds</a></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section on-paper" id="faq" aria-labelledby="tr-faq">
+    <section class="section on-paper" id="ask" aria-labelledby="ask-title">
+      <div class="container ask">
+        <div class="section-head">
+          <h2 id="ask-title">Tell us about your player</h2>
+          <p class="lede">It takes about a minute. We&rsquo;ll email you back to talk it through. Nothing to pay now.</p>
+        </div>
+        <form id="ask-form" class="ask-form" novalidate>
+          <div class="grid-2">
+            <div class="field" data-field="contact_name">
+              <label for="ask-contact_name">Your name</label>
+              <input class="input" id="ask-contact_name" name="contact_name" type="text" aria-describedby="ask-err-contact_name" maxlength="100" autocomplete="name">
+              <p class="error-msg" id="ask-err-contact_name"></p>
+            </div>
+            <div class="field" data-field="contact_email">
+              <label for="ask-contact_email">Your email</label>
+              <input class="input" id="ask-contact_email" name="contact_email" type="email" aria-describedby="ask-err-contact_email" inputmode="email" maxlength="160" autocomplete="email">
+              <p class="error-msg" id="ask-err-contact_email"></p>
+            </div>
+            <div class="field" data-field="player_name">
+              <label for="ask-player_name">Player&rsquo;s first name</label>
+              <input class="input" id="ask-player_name" name="player_name" type="text" aria-describedby="ask-err-player_name" maxlength="60" autocomplete="off">
+              <p class="error-msg" id="ask-err-player_name"></p>
+            </div>
+            <div class="field" data-field="player_age">
+              <label for="ask-player_age">Player&rsquo;s age</label>
+              <input class="input" id="ask-player_age" name="player_age" type="text" aria-describedby="ask-err-player_age" inputmode="numeric" maxlength="2" autocomplete="off">
+              <p class="error-msg" id="ask-err-player_age"></p>
+            </div>
+          </div>
+            <div class="field" data-field="position">
+              <label for="ask-position">Position</label>
+              <input class="input" id="ask-position" name="position" type="text" aria-describedby="ask-err-position" maxlength="100" autocomplete="off" placeholder="Winger">
+              <p class="error-msg" id="ask-err-position"></p>
+            </div>
+            <div class="field" data-field="goal">
+              <label for="ask-goal">What do they want to get better at?</label>
+              <textarea class="textarea" id="ask-goal" name="goal" maxlength="1000" aria-describedby="ask-err-goal"></textarea>
+              <p class="error-msg" id="ask-err-goal"></p>
+            </div>
+            <div class="field" data-field="footage_link">
+              <label for="ask-footage_link">Link to a game or training clips <span class="opt">(optional, you can send it later)</span></label>
+              <input class="input" id="ask-footage_link" name="footage_link" type="url" aria-describedby="ask-err-footage_link" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://">
+              <p class="error-msg" id="ask-err-footage_link"></p>
+            </div>
+            <div class="field" data-field="consent">
+              <label class="check">
+                <input type="checkbox" id="ask-consent" name="consent" aria-describedby="ask-err-consent">
+                <span>I am the player&rsquo;s parent or guardian, or the player is 18 or older. Scoutscope can use these details to reply to me. See the <a href="privacy" target="_blank" rel="noopener">privacy policy</a>.</span>
+              </label>
+              <p class="error-msg" id="ask-err-consent"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="ask-website">Leave this field empty</label>
+              <input type="text" id="ask-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="alert alert-error" id="ask-alert" role="alert" hidden></div>
+            <button class="btn btn-lg" type="submit" id="ask-send">Send</button>
+            <p class="hint">Rather email? Write to <a data-email href="#" hidden></a>.</p>
+        </form>
+        <div class="ask-done" id="ask-done" tabindex="-1" hidden>
+          <h3>Got it. We&rsquo;ll be in touch.</h3>
+          <p>We&rsquo;ll read it and email you at <strong id="ask-done-email"></strong> with the next steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section on-paper-2" id="faq" aria-labelledby="tr-faq">
       <div class="container">
         <div class="section-head"><h2 id="tr-faq">Good to know</h2></div>
         <div class="faq">
@@ -346,14 +424,6 @@
           <details><summary>Do you work with injured players?</summary><div><p>No. We don&rsquo;t treat injuries or do rehab, so please see a doctor or physical therapist. We do offer injury prevention work for healthy players. It can help lower the risk, but it is not a guarantee.</p></div></details>
           <details><summary>Will I make a better team?</summary><div><p>We cannot promise that. You get clear feedback, a plan and someone checking in every week. The work is yours.</p></div></details>
         </div>
-      </div>
-    </section>
-
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div class="container cta-inner">
-        <h2 id="cta-title">Ready to work on it?</h2>
-        <p>Send us a game and tell us what you want to improve.</p>
-        <a class="btn btn-lg" href="mailto:info@scoutscopefc.com?subject=10-week%20training%20plan&amp;body=Player%27s%20name%20and%20age%3A%0APosition%3A%0AWhat%20they%20want%20to%20work%20on%3A%0ALink%20to%20a%20game%20or%20training%20clips%3A">Email us to start</a>
       </div>
     </section>
   </main>
@@ -379,10 +449,11 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=1211g"></script>
+  <script src="assets/js/config.js?v=1231a"></script>
   <script src="assets/js/track.js?v=1211h"></script>
-  <script src="assets/js/main.js?v=1211g"></script>
+  <script src="assets/js/main.js?v=1231a"></script>
   <script src="assets/js/training.js?v=1"></script>
+  <script src="assets/js/training-form.js?v=1"></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "943ac2a8a9004751afaca807c9632193"}'></script>
 </body>
 </html>

@@ -97,6 +97,10 @@
   .tr-hour li { display: block; min-height: 96px; line-height: 1.35; }
 }
 
-/* Home page teaser */
-.tr-teaser { display: grid; gap: var(--s5); justify-items: start; }
-.tr-teaser p { max-width: 38rem; }
+/* Enquiry form */
+.ask .section-head { margin-bottom: var(--s6); }
+.ask-form { display: grid; gap: var(--s5); }
+.ask-form .btn { justify-self: start; }
+.ask-done { display: grid; gap: var(--s3); padding: var(--s6) var(--s5); background: var(--ink); color: var(--white); border-radius: var(--r-lg); }
+.ask-done h3 { font: italic 800 2.25rem/1 var(--font-display); text-transform: uppercase; }
+@media (min-width: 900px) { .ask { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s8); align-items: start; } }
