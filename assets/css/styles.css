@@ -2480,6 +2480,10 @@ body:has(.panel-center) .page-head .container {
 .dir { padding-block: var(--s7) var(--s9); }
 .dir h1 { font-size: clamp(2.5rem, 9vw, 4rem); margin-bottom: var(--s3); }
 .dir-lede { color: #33302a; max-width: 640px; }
+.dir-switch { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s5); }
+.dir-switch a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid #b3b0a6; border-radius: 10px; background: var(--white); color: var(--text); font-weight: 700; text-decoration: none; }
+.dir-switch a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--volt); }
+.dir-switch a:focus-visible { outline: 3px solid var(--volt-deep); outline-offset: 2px; }
 .dir-tools { display: grid; gap: var(--s4); margin-top: var(--s6); }
 .dir-search label { display: block; font-weight: 600; font-size: 0.9375rem; margin-bottom: var(--s2); }
 .dir-search .input { width: 100%; max-width: 560px; font-size: 16px; }
@@ -2489,7 +2493,7 @@ body:has(.panel-center) .page-head .container {
 .dir-chip:focus-visible, .dir-copy:focus-visible { outline: 3px solid var(--volt-deep); outline-offset: 2px; }
 .dir-count { margin-top: var(--s5); color: var(--muted); font-size: 0.9375rem; }
 .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--s4); margin-top: var(--s3); }
-.dir-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: var(--s5); display: grid; gap: var(--s4); align-content: start; min-width: 0; }
+.dir-card { content-visibility: auto; contain-intrinsic-size: auto 330px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: var(--s5); display: grid; gap: var(--s4); align-content: start; min-width: 0; }
 .dir-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
 .dir-school { font-size: 1.5rem; line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
 .dir-level { flex: none; font: 800 0.8125rem/1 var(--font-body); letter-spacing: 0.04em; background: var(--ink); color: var(--volt); padding: 6px 10px; border-radius: 999px; }

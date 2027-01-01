@@ -1,4 +1,4 @@
-/* Coach directory: loads assets/data/coaches.json and filters it in the page. Counts of filters and clicks go to our own visit count (track.js). What you type is never sent. */
+/* Coach directory (men's and women's pages): loads the file named in data-src on #dir-grid and filters it in the page. Counts of filters and clicks go to our own visit count (track.js). What you type is never sent. */
 (function () {
   "use strict";
   var grid = document.getElementById("dir-grid");
@@ -77,14 +77,21 @@
     return c;
   }
 
+  // "Hawai\u02bbi" and "Hawaii", "Saint Mary's" and "Saint Marys" all match
+  function plain(s) {
+    s = s.toLowerCase();
+    if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return s.replace(/['\u2018\u2019\u02bb]/g, "").replace(/[\u2013\u2014]/g, "-");
+  }
+
   function haystack(p) {
-    return [p.school, p.head && p.head.name, p.asst && p.asst.name, p.head && p.head.email, p.asst && p.asst.email]
-      .filter(Boolean).join(" ").toLowerCase();
+    return plain([p.school, p.head && p.head.name, p.asst && p.asst.name, p.head && p.head.email, p.asst && p.asst.email]
+      .filter(Boolean).join(" "));
   }
 
   function render() {
     var q = qEl.value.trim().toLowerCase();
-    var terms = q ? q.split(/\s+/) : [];
+    var terms = q ? plain(q).split(/\s+/) : [];
     var list = programs.filter(function (p) {
       if (level && p.level !== level) return false;
       for (var i = 0; i < terms.length; i++) if (p._h.indexOf(terms[i]) === -1) return false;
@@ -112,8 +119,10 @@
       track("dir_filter", level || "All");
     });
   });
+  var renderTimer = null;
   qEl.addEventListener("input", function () {
-    render();
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(render, 120);
     clearTimeout(searchTimer);
     // Count that a search happened and how many programs matched. The words typed are not sent.
     searchTimer = setTimeout(function () { if (qEl.value.trim()) track("dir_search", grid.children.length + " results"); }, 1500);
@@ -127,7 +136,7 @@
     });
   }
 
-  fetch("assets/data/coaches.json?v=1211c")
+  fetch(grid.getAttribute("data-src"))
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       programs = data.programs;
